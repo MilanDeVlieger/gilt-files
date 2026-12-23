@@ -1,0 +1,35 @@
+# HOOK |
+This head is fake. [0.23] The hair is real. [0.49]
+Tonight, it has to fool a prison guard. [0.85]
+# Alcatraz | June 1962
+Alcatraz. [0.23] June 1962. [0.32]
+A prison on a rock, in freezing water. [0.39]
+Three men in here want out. [0.85]
+# Inside the cell | Six months earlier
+So six months earlier, they start to dig. [0.23] With spoons. [0.42]
+Behind every cell, there is an empty corridor. [0.26]
+It leads to the roof. [0.56]
+But every night, the guards count the prisoners. [0.35]
+So every bed needs a head. [0.85]
+# Night of the escape | June 11, 1962
+June 11. [0.23] Lights out. [0.42]
+The three men crawl through the wall. [0.42]
+Behind them, a guard starts his round. [0.56]
+He stops at the first cell. [0.35]
+He sees a blanket. [0.26] He sees hair. [0.97]
+He walks on. [0.85]
+# The next morning | June 12, 7 a.m.
+Seven in the morning. [0.23] The bell rings. [0.8]
+But one prisoner does not get up. [0.42]
+So the guard reaches through the bars... [0.35] and pushes. [!1.9]
+Three beds. [~]
+Three heads. [~]
+No prisoners. [~]
+They have been gone all night. [0.85]
+# San Francisco Bay | That same night
+Over the roof, down to the water, onto a raft made of raincoats. [0.85]
+The FBI searches for 17 years. [0.3]
+It believes they drowned, but no bodies are found. [0.85]
+Did they make it? [0.56]
+Nobody knows. [0.56]
+They left three faces behind. [0.35] And all of them are fake. [0.42]

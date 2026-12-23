@@ -1,0 +1,16 @@
+name: Inplannen en cijfers
+# Buffer posts on the minute by itself. This only runs after a change in the dashboard and a few times a day, shortly after each post.
+on:
+  schedule: [{ cron: "25 8 * * *" }, { cron: "55 11 * * *" }, { cron: "25 18 * * *" }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - env: { GITHUB_TOKEN: "${{ github.token }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}" }
+        run: node pipeline/sync.mjs

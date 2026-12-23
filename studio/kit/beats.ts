@@ -1,0 +1,6 @@
+// KIT · BEATS: the spoken word is the clock, and something NEW moves at least every 1.5 s (45 frames).
+import type { Word } from "./Film";
+const n = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+/** at("heist") = frame where the first "heist" is spoken; at("diamonds", 2) = the second time. Throws when the script changed, so nothing drifts silently */
+export const wordClock = (w: Word[], fps = 30) => (word: string, nth = 1) => { let k = 0; for (const q of w) if (n(q.w) === n(word) && ++k === nth) return Math.round(q.a * fps); throw new Error(`word "${word}" (#${nth}) is not in words.json`); };
+export function checkBeats(beats: [number, string][], frames: number, max = 45) { const b = [...beats].sort((x, y) => x[0] - y[0]), out: string[] = []; let pass = true, worst = 0; const f = [...b.map((x) => x[0]), frames + b[0][0]]; for (let i = 1; i < f.length; i++) { const g = f[i] - f[i - 1]; worst = Math.max(worst, g); if (g > max) { pass = false; out.push(`   gap of ${(g / 30).toFixed(2)} s after f${f[i - 1]} "${b[i - 1][1]}"`); } } out.unshift(`BEATS: ${b.length} movements, longest gap ${(worst / 30).toFixed(2)} s (limit ${(max / 30).toFixed(2)}) → ${pass ? "PASS" : "FAIL"}`); return { lines: out, pass }; }

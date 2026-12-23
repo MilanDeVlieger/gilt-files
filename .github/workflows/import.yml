@@ -1,0 +1,18 @@
+name: Eigen clip toevoegen
+on: { workflow_dispatch: { inputs: { id: { description: "Naam van de geüploade clip", required: true } } } }
+permissions: { contents: write, actions: write }
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: { ID: "${{ inputs.id }}", GITHUB_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          [[ "$ID" =~ ^[a-z0-9][a-z0-9-]{1,60}$ ]] || { echo "bad id"; exit 1; }
+          bash pipeline/ffmpeg.sh; git fetch -q --depth 1 origin "refs/heads/inbox/$ID"; mkdir -p inbox; git archive FETCH_HEAD | tar -x -C inbox
+          node pipeline/import.mjs inbox done && node pipeline/publish.mjs done
+      - if: always()
+        run: git push -q origin --delete "refs/heads/inbox/$ID" || true
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run sync.yml --ref main

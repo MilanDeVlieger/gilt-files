@@ -1,0 +1,2 @@
+import React from "react"; import { Composition, registerRoot } from "remotion"; import { Film, FPS, HEIGHT, WIDTH } from "../../kit/Film"; import { Mirrors } from "../../kit/mirror"; import { scene } from "./scene"; Mirrors.size = 384; const C = { durationInFrames: scene.frames, fps: FPS, width: WIDTH, height: HEIGHT };
+registerRoot(() => <><Composition id="Drop" component={() => <Film S={scene} accent="#ffc83d" />} {...C} /><Composition id="DropClean" component={() => <Film S={{ ...scene, audio: undefined }} captions={false} />} {...C} /></>);

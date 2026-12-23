@@ -1,0 +1,25 @@
+// Buffer posts to YouTube, Instagram and TikTok on the minute. Docs: https://developers.buffer.com
+import fs from "node:fs"; import path from "node:path";
+const API = "https://api.buffer.com", UP = "https://uploads.buffer.com/uploads", key = () => process.env.BUFFER_API_KEY;
+export const connected = () => !!key();
+export const gql = async (query, variables = {}) => { for (let i = 0; ; i++) { const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${key()}` }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(60e3) }); if (r.status >= 500 && i < 2 && !/^\s*mutation/.test(query)) { await new Promise((q) => setTimeout(q, 3000)); continue; } const t = await r.text(); let j; try { j = JSON.parse(t); } catch { throw new Error(`Buffer ${r.status}: ${t.slice(0, 150)}`); } if (r.status === 401) throw new Error("Buffer weigert de sleutel (401): maak een nieuwe API-sleutel"); if (j.errors?.length) throw new Error("Buffer: " + j.errors.map((e) => e.message).join("; ").slice(0, 300)); if (!r.ok) throw new Error(`Buffer ${r.status}`); return j.data; } };
+/** Only channels that carry `match` in their name count: the owner has other channels, and nothing may ever land there by accident. */
+export const channels = async (match) => {
+  const word = String(match ?? "").toLowerCase(); if (word.length < 3) throw new Error("Vul bij Instellingen in welk woord in de accountnaam zit");
+  const { account } = await gql("query { account { organizations { id name } } }");
+  for (const o of account.organizations) {
+    const { channels: L } = await gql("query($i: ChannelsInput!) { channels(input: $i) { id name displayName service avatar isDisconnected } }", { i: { organizationId: o.id } }), out = {};
+    for (const c of L) if (["youtube", "instagram", "tiktok"].includes(c.service) && !out[c.service] && `${c.name ?? ""} ${c.displayName ?? ""}`.toLowerCase().includes(word)) out[c.service] = { id: c.id, name: c.displayName || c.name, avatar: c.avatar, ok: !c.isDisconnected };
+    if (Object.keys(out).length) return { org: o.id, channels: out };
+  }
+  return { org: undefined, channels: {} };
+};
+const b64 = (s) => Buffer.from(s).toString("base64");
+export const upload = async (file, org) => { const size = fs.statSync(file).size; if (size > 99e6) throw new Error("video is larger than 100 MB"); const r = await fetch(UP, { method: "POST", headers: { authorization: `Bearer ${key()}`, "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": String(size), "Upload-Metadata": `filename ${b64(path.basename(file))},organizationId ${b64(org)}` }, body: fs.readFileSync(file), signal: AbortSignal.timeout(300e3) }); const t = await r.text(); if (r.status !== 201) throw new Error(`Buffer upload ${r.status}: ${t.slice(0, 200)}`); const j = JSON.parse(t); if (j.status && j.status !== "ready") throw new Error("Buffer could not read the video: " + j.status); return j.id; };
+/** what each network gets */
+export const payload = (clip, platform, channelId, assetId, dueAt) => { const tags = clip.hashtags ?? [], text = [clip.caption, tags.join(" ")].filter(Boolean).join("\n\n"), ai = { isAiGenerated: true }; return { channelId, schedulingType: "automatic", mode: "customScheduled", dueAt, aiAssisted: true, text, assets: [{ video: { id: assetId, ...(platform === "youtube" ? {} : { metadata: { thumbnailOffset: 900 } }) } }], metadata: platform === "youtube" ? { youtube: { title: clip.title.slice(0, 100), categoryId: "27", privacy: "public", madeForKids: false, type: "short", ...ai } } : platform === "instagram" ? { instagram: { type: "reel", shouldShareToFeed: true, ...ai } } : { tiktok: { ...ai } } }; };
+export const create = async (input) => { const { createPost: r } = await gql("mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }", { i: input }); if (!r.post) throw new Error(r.message ?? r.__typename); return r.post.id; };
+export const remove = async (id) => { const { deletePost: r } = await gql("mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename ... on DeletePostSuccess { id } ... on MutationError { message } } }", { i: { id } }); if (!r.id) throw new Error(r.message ?? r.__typename); };
+const FIELDS = "id text status dueAt sentAt externalLink channelId error { message } metrics { type value } metricsUpdatedAt";
+/** everything of the last five weeks, plus what is still to come */
+export const posts = async (org, ids, status, startDate) => { const out = []; let after = null; do { const { posts: p } = await gql(`query($i: PostsInput!, $a: String) { posts(first: 100, after: $a, input: $i) { edges { node { ${FIELDS} } } pageInfo { endCursor hasNextPage } } }`, { a: after, i: { organizationId: org, filter: { status, channelIds: ids, startDate } } }); out.push(...p.edges.map((e) => e.node)); after = p.pageInfo.hasNextPage ? p.pageInfo.endCursor : null; } while (after && out.length < 1500); return out; };

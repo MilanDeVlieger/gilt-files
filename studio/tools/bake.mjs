@@ -1,0 +1,9 @@
+// node tools/bake.mjs <cast.ts> [name,name]   → carves the metal people (export CAST) once, side by side, into public/sculpt/<name>.bin. Again after changing a look or kit/metal.ts
+import { build } from "esbuild"; import { execFile } from "node:child_process"; import fs from "node:fs"; import path from "node:path";
+const [cast, only] = process.argv.slice(2), t0 = Date.now(), tmp = path.resolve("out/bake.cjs"); fs.mkdirSync("out", { recursive: true }); fs.mkdirSync("public/sculpt", { recursive: true });
+await build({ bundle: true, platform: "node", outfile: tmp, logLevel: "error", stdin: { resolveDir: process.cwd(), loader: "ts", contents: `
+const fake = () => new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : fake()), set: () => true, apply: () => fake() }); globalThis.document = { createElement: () => ({ width: 0, height: 0, style: {}, getContext: () => fake() }) };
+import fs from "node:fs"; import { CAST } from "./${path.relative(process.cwd(), path.resolve(cast)).replaceAll("\\", "/")}"; import { makeFigure } from "./kit/figure"; import { pack, times } from "./kit/sculpt";
+const n = process.argv[2]; if (n === "list") console.log(Object.keys(CAST).join(",")); else { makeFigure(CAST[n]); const b = Buffer.concat(pack()); fs.writeFileSync("public/sculpt/" + n + ".bin", b); console.log(n, (b.length / 1e6).toFixed(1) + " MB", times.sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, t]) => k.split("[")[0] + " " + (t / 1000).toFixed(1) + "s").join(", ")); }` } });
+const run = (n) => new Promise((ok, no) => execFile(process.execPath, [tmp, n], { maxBuffer: 1e7 }, (e, o, x) => (e ? no(new Error(x)) : ok(o.trim())))), names = only ? only.split(",") : (await run("list")).split(","); let i = 0;
+await Promise.all([0, 1, 2, 3].map(async () => { while (i < names.length) console.log(await run(names[i++])); })); console.log("baked", names.length, "in", ((Date.now() - t0) / 1000).toFixed(0) + "s");

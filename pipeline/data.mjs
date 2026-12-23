@@ -1,0 +1,5 @@
+// node pipeline/data.mjs gate <wanted?>  : fetches the memory for the night crew and decides whether there is work tonight
+import fs from "node:fs"; import { getState, read, setState } from "./store.mjs"; import { dayOf, needed } from "../dashboard/plan.js";
+const [cmd, a] = process.argv.slice(2), S = await getState(), out = (k, v) => { console.log(`${k}=${v}`); if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); };
+if (cmd === "gate") { fs.mkdirSync("out", { recursive: true }); fs.writeFileSync("out/state.json", JSON.stringify(S)); fs.writeFileSync("out/stats.json", JSON.stringify((await read("stats.json")).data ?? { posts: {} })); const day = dayOf(Date.now(), S.settings.tz), forced = Number(a) > 0, n = forced ? Math.min(6, Number(a)) : needed(S, Date.now()); if (!n) console.log("tomorrow is full, or the crew is off: nothing to make, nothing to pay"); out("count", n); out("day", day); }
+if (cmd === "run") await setState((s) => { s.runs = [...s.runs, JSON.parse(a)].slice(-60); }, "night: report");

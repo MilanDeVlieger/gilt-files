@@ -1,0 +1,3 @@
+import { writeFileSync } from "node:fs"; import { score, sounds } from "./sounds"; import { DROP, FRAMES, scene, shots } from "./scene"; import { checkShots } from "../../kit/shots";
+const r = checkShots(scene, DROP, sounds); console.log(r.lines.join("\n")); console.log("CUTS", shots.slice(1).map((q) => q.f0).join(",")); console.log("FRAMES", FRAMES, "DROP", DROP); console.log(shots.map((q, i) => `${q.id}@${q.f0}+${(shots[i + 1]?.f0 ?? FRAMES) - q.f0}`).join(" | ")); writeFileSync("out/alcatraz_cues.json", JSON.stringify({ frames: FRAMES, fps: 30, drop: DROP, sounds, score }));
+if (!r.pass) process.exitCode = 1;

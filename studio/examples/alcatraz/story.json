@@ -1,0 +1,216 @@
+{
+ "title": "The Head Rolled Off the Bed",
+ "true_story": true,
+ "event": "Alcatraz escape",
+ "place": "Alcatraz Federal Penitentiary, San Francisco Bay",
+ "date": "11-12 June 1962",
+ "age_years": 64,
+ "one_sentence": "Three prisoners leave fake heads in their beds, and the trick holds until a guard pushes one.",
+ "person": "three prisoners who want out",
+ "want": "to be gone before anyone counts them",
+ "obstacle": "walls, guards who count every night, freezing water",
+ "turn": "the guard pushes the sleeping man and the head falls",
+ "price": "nobody knows if they lived",
+ "plant": "This head is fake (first line)",
+ "payoff": "the head falls; the last faces left are fake",
+ "open_end": "no bodies were found, no proof they lived",
+ "drop": {
+  "moment": "the head rolls off the bed and hits the floor",
+  "word_before": "pushes",
+  "why_it_hits": "since the first line we wait for the guard to notice"
+ },
+ "reconstruction": [
+  "faces, clothes, metal skin and rooms are invented; no real person is portrayed",
+  "the guard who stops with his torch at the first cell is staging of the counts that night",
+  "sources disagree on the material of the heads (FBI: plaster; others: soap, toilet paper, concrete dust), so the script names none",
+  "how the raft looked on the water is unknown",
+  "which of the three heads fell differs per source"
+ ],
+ "hooks_tried": [
+  {
+   "type": "fake next to real",
+   "text": "This head is fake. The hair is real.",
+   "chosen": true
+  },
+  {
+   "type": "wrong expectation",
+   "text": "This prisoner is asleep. But he isn't breathing."
+  },
+  {
+   "type": "small tool, big wall",
+   "text": "Three men dug out of Alcatraz with spoons."
+  },
+  {
+   "type": "clock",
+   "text": "It took the guards all night to notice three men were gone."
+  },
+  {
+   "type": "contradiction",
+   "text": "The guards counted every prisoner. Three of them weren't there."
+  },
+  {
+   "type": "open end",
+   "text": "Nobody knows if these three men are dead."
+  }
+ ],
+ "suspense": {
+  "viewer_knows": "from the first line: the man in the bed is a fake head",
+  "clock": "the count tonight and the bell at seven in the morning",
+  "near_miss": "the guard shines at the first bed, sees hair, walks on (staging of the sourced counts)",
+  "calm_before": "'...and pushes.' then two seconds of nothing"
+ },
+ "sources": {
+  "W": {
+   "name": "Wikipedia, 'June 1962 Alcatraz escape attempt', citing the FBI files, NPS and books",
+   "url": "https://en.wikipedia.org/wiki/June_1962_Alcatraz_escape_attempt",
+   "kind": "encyclopedia"
+  },
+  "F": {
+   "name": "FBI, Famous Cases: 'Alcatraz Escape'",
+   "url": "https://www.fbi.gov/history/cases-and-criminals/alcatraz-escape",
+   "kind": "primary: the agency that investigated"
+  },
+  "B": {
+   "name": "Federal Bureau of Prisons, 'Alcatraz: the 14 escape attempts'",
+   "url": "https://www.bop.gov/about/history/alcatraz.jsp",
+   "kind": "primary: the prison service"
+  },
+  "P": {
+   "name": "PBS, Secrets of the Dead: 'The June 1962 Alcatraz Escape'",
+   "url": "https://www.pbs.org/wnet/secrets/alcatraz-escape-june-1962-alcatraz-escape/",
+   "kind": "documentary series"
+  }
+ },
+ "claims": [
+  {
+   "says": "This head is fake, the hair is real, it has to fool a prison guard tonight",
+   "sources": [
+    "F",
+    "W",
+    "B"
+   ]
+  },
+  {
+   "says": "Alcatraz in June 1962, a prison on a rock, surrounded by freezing water",
+   "sources": [
+    "F",
+    "W",
+    "B"
+   ]
+  },
+  {
+   "says": "three men want out",
+   "sources": [
+    "F",
+    "W",
+    "B",
+    "P"
+   ]
+  },
+  {
+   "says": "six months earlier they start to dig",
+   "sources": [
+    "F",
+    "W"
+   ]
+  },
+  {
+   "says": "With spoons",
+   "sources": [
+    "W",
+    "P"
+   ]
+  },
+  {
+   "says": "vent holes at the back of the cells (picture only)",
+   "sources": [
+    "F",
+    "W",
+    "B"
+   ]
+  },
+  {
+   "says": "Behind every cell there is an empty unguarded corridor that leads up to the roof",
+   "sources": [
+    "F",
+    "W",
+    "P"
+   ]
+  },
+  {
+   "says": "Every night the guards count the prisoners, every bed needs a head",
+   "sources": [
+    "F",
+    "B"
+   ]
+  },
+  {
+   "says": "June 11, lights out, the three men crawl through the wall",
+   "sources": [
+    "F",
+    "W",
+    "B"
+   ]
+  },
+  {
+   "says": "One prisoner does not get up, the guard reaches through the bars and pushes",
+   "sources": [
+    "F",
+    "W"
+   ]
+  },
+  {
+   "says": "Three beds, three heads, no prisoners",
+   "sources": [
+    "F",
+    "W",
+    "B"
+   ]
+  },
+  {
+   "says": "They have been gone all night",
+   "sources": [
+    "F",
+    "W"
+   ]
+  },
+  {
+   "says": "Over the roof, down to the water, onto a raft made of raincoats",
+   "sources": [
+    "F",
+    "W",
+    "B",
+    "P"
+   ]
+  },
+  {
+   "says": "The FBI searches for 17 years",
+   "sources": [
+    "F",
+    "W"
+   ]
+  },
+  {
+   "says": "believes they drowned, but no bodies are ever found",
+   "sources": [
+    "F",
+    "W"
+   ]
+  },
+  {
+   "says": "Nobody knows if they made it",
+   "sources": [
+    "F",
+    "W"
+   ]
+  },
+  {
+   "says": "They left only three fake faces behind, every one",
+   "sources": [
+    "F",
+    "W",
+    "B"
+   ]
+  }
+ ]
+}
