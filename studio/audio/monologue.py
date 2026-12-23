@@ -1,5 +1,5 @@
 """The narrator: ONE storyteller (Kokoro, voice Michael) who reads each chapter in one go; the silences are cut in afterwards. Local, free, no internet.
-   <kokoro python> audio/monologue.py <script.txt> <out.wav> <words.json> [--voice am_michael] [--speed 0.95]
+   python audio/monologue.py <script.txt> <out.wav> <words.json> [--voice am_michael] [--speed 1.1]
 script.txt:   # Alcatraz | June 1962        a new chapter: where | when (also the label on screen)
               Three men in here want out. [0.8]      a line and the silence after it, in seconds; no mark = the narrator's own short breath
               So the guard reaches through the bars... [0.4] and pushes. [!1.9]      [!] held breath, then THE DROP
@@ -27,15 +27,11 @@ def master(x):
     e = np.sqrt(signal.sosfiltfilt(signal.butter(1, 9, "lowpass", fs=SR, output="sos"), x * x).clip(1e-9)); th = np.percentile(e[e > 1e-3], 60); return np.tanh(1.2 * x * (np.maximum(e, th) / th) ** -0.4 / np.abs(x).max())
 def main():
     a = argparse.ArgumentParser(); a.add_argument("text"); a.add_argument("out"); a.add_argument("words"); a.add_argument("--voice", default="am_michael"); a.add_argument("--speed", type=float, default=1.1); a = a.parse_args(); warnings.filterwarnings("ignore")
-    P = None; os.makedirs("out/voice", exist_ok=True); ch = parse(open(a.text, encoding="utf8").read()); out = [np.zeros(int(0.1 * SR))]; t = 0.1; words = []; labels = []; drop = None; hush = 0.0; pend = None
+    os.makedirs("out/voice", exist_ok=True); ch = parse(open(a.text, encoding="utf8").read()); out = [np.zeros(int(0.1 * SR))]; t = 0.1; words = []; labels = []; drop = None; hush = 0.0; pend = None
     for where, when, W in ch:
         labels.append([round(t, 3), where, when]); txt = " ".join(w for w, _ in W); keep = f"out/voice/{hashlib.md5(f'{a.voice} {a.speed} {txt}'.encode()).hexdigest()}.npz"
         if not os.path.exists(keep):  # each chapter is spoken once; another silence costs nothing
-            if P is None: from kokoro import KPipeline; P = KPipeline(lang_code=a.voice[0], repo_id="hexgrad/Kokoro-82M")
-            x, tok, base = [], [], 0.0
-            for r in P(txt, voice=a.voice, speed=a.speed, split_pattern=None):
-                y = r.audio.numpy().astype(np.float32); tok += [[norm(k.text), base + k.start_ts, base + k.end_ts] for k in r.tokens if norm(k.text) and k.start_ts is not None]; x.append(y); base += len(y) / 24000
-            np.savez(keep, x=np.concatenate(x), tok=json.dumps(tok))
+            from michael import speak; x, tok = speak(txt, a.voice, a.speed); np.savez(keep, x=x, tok=json.dumps(tok))
         z = np.load(keep); tok = json.loads(str(z["tok"])); x = signal.resample_poly(z["x"].astype(float), 2, 1); i = 0; T = []
         for w, _ in W:
             need, got, s, e = norm(w), "", None, None
