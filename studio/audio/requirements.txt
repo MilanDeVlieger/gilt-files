@@ -3,5 +3,10 @@ scipy
 pillow
 kokoro-onnx
 onnx
-misaki[en]==0.9.4
+# misaki without its [en] extra: that one pulls in PyTorch, which nothing here needs
+misaki==0.9.4
+spacy==3.8.*
+num2words
+phonemizer-fork
+espeakng-loader
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
