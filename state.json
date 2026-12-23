@@ -1,1 +1,47 @@
-{"settings":{"paused":true,"generate":false},"clips":[],"runs":[]}
+{
+ "settings": {
+  "match": "gilt",
+  "review": 24,
+  "slots": [
+   "09:00",
+   "12:30",
+   "19:00"
+  ],
+  "tz": "Europe/Brussels",
+  "perNight": 3,
+  "paused": true,
+  "generate": false,
+  "wish": "",
+  "platforms": {
+   "youtube": true,
+   "instagram": true,
+   "tiktok": true
+  }
+ },
+ "channels": {
+  "instagram": {
+   "id": "6b2c583c01be4a856cd24ab6",
+   "name": "gilt_files",
+   "avatar": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b2c583c01be4a856cd24ab6_1798068285134",
+   "ok": true
+  },
+  "tiktok": {
+   "id": "6b2c57d501be4a856cd23e4d",
+   "name": "gilt_files",
+   "avatar": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b2c57d501be4a856cd23e4d_1798068181238",
+   "ok": true
+  },
+  "youtube": {
+   "id": "6b2c572e01be4a856cd22c15",
+   "name": "Gilt Files",
+   "avatar": "https://yt3.ggpht.com/Rs3Y1OLdYATeBVCklrO_BPDZ2-JcBoTk-q69XTPHmVWF0X9ay6ei3pmtOlBMh7lX3K47mnk-VQ=s88-c-k-c0x00ffffff-no-rj",
+   "ok": true
+  }
+ },
+ "clips": [],
+ "runs": [],
+ "connection": {
+  "buffer": true,
+  "checked": "2026-12-23T23:59:55.331Z"
+ }
+}
