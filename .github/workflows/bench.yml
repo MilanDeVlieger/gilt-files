@@ -3,19 +3,18 @@ on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
   bench:
-    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-14] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { conc: [1, 2, 3] } }
+    runs-on: macos-15
+    timeout-minutes: 20
     defaults: { run: { working-directory: studio, shell: bash } }
-    env: { STUDIO_GL: "${{ startsWith(matrix.os, 'macos') && 'angle' || 'swangle' }}" }
+    env: { STUDIO_GL: angle }
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - run: npm ci --no-audit --no-fund > /dev/null && node -e 'import("@remotion/renderer").then((r) => r.ensureBrowser())' && time node tools/bake.mjs examples/alcatraz/cast.ts && ls -la public/sculpt
-      - run: |
-          for r in "0.5 660-677 2" "0.5 1080-1097 2" "0.75 1080-1097 2" "0.5 1080-1103 4"; do set -- $r; echo "== scale $1 frames $2 conc $3"; node tools/render.mjs examples/alcatraz/index.tsx DropClean out/b_$1_$2_$3.mp4 $1 $3 $2 2>&1 | grep -E "0 %|ok|rror" | tail -6; done
+      - run: npm ci --no-audit --no-fund > /dev/null && node -e 'import("@remotion/renderer").then((r) => r.ensureBrowser())' && node tools/bake.mjs examples/alcatraz/cast.ts; sysctl -n hw.ncpu hw.memsize machdep.cpu.brand_string
+      - run: node tools/render.mjs examples/alcatraz/index.tsx DropClean out/full_${{ matrix.conc }}.mp4 1 ${{ matrix.conc }} 1000-1239 2>&1 | while read l; do echo "$(date +%T) $l"; done
       - if: always()
         uses: actions/upload-artifact@v5
-        with: { name: "bench-${{ matrix.os }}", path: studio/out/*.mp4, retention-days: 3 }
+        with: { name: "full-${{ matrix.conc }}", path: studio/out/*.mp4, retention-days: 3 }
