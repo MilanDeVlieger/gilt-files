@@ -1,0 +1,11 @@
+// KIT · MAKE: the frame around every film: the clock (spoken word → frame), the length, the drop, captions and labels.
+import type { Word } from "./Film"; import { clock } from "./clock"; import { filmOf, type Shot } from "./shots";
+/** const { at, DROP, FRAMES, beat } = start(words, timing);  at("the guard") = 12 frames before those words are spoken; at("the guard", 0) = on the word; beat(n) = n strong beats after the drop */
+export const start = (words: Word[], timing: { drop: number }) => { const say = clock(words); return { at: (phrase: string, lead = 12) => say(phrase, lead), DROP: timing.drop, FRAMES: Math.round(words[words.length - 1].b * 30) + 46, beat: (n: number) => timing.drop + n * 48 }; };
+/** export const scene = make(places, shots, words, timing, { cast: CAST, keys: ["head", "fake"] }) */
+export const make = <H extends Record<string, any>>(places: H, shots: Shot<any>[], words: Word[], timing: { drop: number; chapters: any[] }, o: { cast: Record<string, unknown>; keys?: string[] }) => filmOf(places as any, shots, Math.round(words[words.length - 1].b * 30) + 46, { metal: Object.keys(o.cast), surfaces: ["concrete", "wet", "steel", "plaster", "soil", "asphalt"], words, keys: o.keys ?? [], labels: (timing.chapters as [number, string, string][]).filter((c) => c[2]).map(([f, a, b]) => ({ f0: Math.max(0, f - 6), f1: f + 72, text: a, sub: b })) });
+/** frame of a shot by its id: const s = from(shots); s("the vault") + 6 */
+export const from = (shots: { id: string; f0: number }[]) => (id: string) => { const q = shots.find((x) => x.id === id); if (!q) throw new Error(`no shot "${id}"`); return q.f0; };
+/** the tune of the film: one progression in four keys and four melodies, so two films in a row never sound the same */
+const roots = [26, 22, 31, 33], chords = [[50, 57, 62, 65], [46, 53, 62, 65], [55, 58, 62, 67], [45, 57, 61, 64]];
+export const TUNES = { stone: { shift: 2, roots, chords, line: [77, 74, 69, 70, 67, 65, 64, 69, 62, 65, 69, 73] }, copper: { shift: 0, roots, chords, line: [74, 69, 65, 64, 62, 65, 70, 69, 74, 77, 76, 69] }, frost: { shift: -2, roots, chords, line: [69, 74, 77, 76, 74, 70, 69, 65, 67, 64, 65, 62] }, ember: { shift: 4, roots, chords, line: [65, 69, 74, 73, 70, 67, 62, 64, 65, 62, 57, 61] } };

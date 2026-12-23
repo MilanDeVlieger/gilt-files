@@ -1,0 +1,128 @@
+name: Nachtploeg
+# Claude finds and writes true stories, Michael reads them, Claude directs each film, a Mac draws it, and the clip goes into the queue of the app.
+on:
+  # The nightly start stays off until the owner has approved the first clip. Then: schedule: [{ cron: "7 1 * * *" }]
+  workflow_dispatch: { inputs: { count: { description: "Aantal clips (leeg = volgens planning)", required: false, default: "" } } }
+permissions: { contents: read }
+concurrency: { group: night, cancel-in-progress: false }
+env: { CLAUDE_MODEL: "${{ vars.CLAUDE_MODEL || 'claude-opus-5-6' }}", CLAUDE_EFFORT: "${{ vars.CLAUDE_EFFORT || 'medium' }}" }
+jobs:
+  stories: # knows the Claude key and nothing else: no Buffer, no write access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs: { ids: "${{ steps.pack.outputs.ids }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - id: gate
+        env: { GITHUB_TOKEN: "${{ github.token }}", HAS: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}", COUNT: "${{ inputs.count }}" }
+        run: |
+          if [ "$HAS" != true ]; then echo "::warning::Nog geen Claude-sleutel: open het dashboard > Instellingen"; echo count=0 >> "$GITHUB_OUTPUT"; exit 0; fi
+          node pipeline/data.mjs gate "$COUNT"
+      - if: steps.gate.outputs.count != '0'
+        uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: studio/audio/requirements.txt }
+      - if: steps.gate.outputs.count != '0'
+        run: |
+          (bash pipeline/ffmpeg.sh && pip install -q -r studio/audio/requirements.txt) & A=$!
+          (cd studio && bash audio/get_voice.sh) & B=$!
+          npm i -g --no-audit --no-fund @anthropic-ai/claude-code@latest > /dev/null & C=$!
+          wait $A || exit 1; wait $B || exit 1; wait $C || exit 1; claude --version
+          { command -v bwrap && command -v socat; } > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq bubblewrap socat > /dev/null; }
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null; sudo apparmor_parser -r /etc/apparmor.d/bwrap
+      - if: steps.gate.outputs.count != '0'
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", DAY: "${{ steps.gate.outputs.day }}", COUNT: "${{ steps.gate.outputs.count }}" }
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] && unset ANTHROPIC_API_KEY || unset CLAUDE_CODE_OAUTH_TOKEN
+          node pipeline/night.mjs stories "$COUNT"
+      - if: steps.gate.outputs.count != '0'
+        id: pack
+        run: echo "ids=$(cat out/ids.json)" | tee -a "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.count != '0'
+        uses: actions/upload-artifact@v5
+        with: { name: stories, path: studio/films, retention-days: 5 }
+  direct: # knows the Claude key and nothing else. On a Mac, because only there is a graphics card to draw the test pictures
+    needs: stories
+    if: needs.stories.outputs.ids != '' && needs.stories.outputs.ids != '[]'
+    strategy: { fail-fast: false, matrix: { id: "${{ fromJSON(needs.stories.outputs.ids) }}" } }
+    runs-on: macos-15
+    timeout-minutes: 110
+    env: { STUDIO_GL: angle }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v5
+        with: { name: stories, path: studio/films }
+      - run: |
+          (cd studio && npm ci --no-audit --no-fund > /dev/null && node -e 'import("@remotion/renderer").then((r) => r.ensureBrowser())') & A=$!
+          npm i -g --no-audit --no-fund @anthropic-ai/claude-code@latest > /dev/null & B=$!
+          python3 -m pip install -q --break-system-packages pillow & C=$!
+          wait $A || exit 1; wait $B || exit 1; wait $C || exit 1; claude --version
+      - env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", ID: "${{ matrix.id }}" }
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] && unset ANTHROPIC_API_KEY || unset CLAUDE_CODE_OAUTH_TOKEN
+          node pipeline/night.mjs direct "$ID"
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "sheet-${{ matrix.id }}", path: "out/*.jpg", retention-days: 5 }
+      - uses: actions/upload-artifact@v5
+        with: { name: "film-${{ matrix.id }}", path: "studio/films/${{ matrix.id }}", retention-days: 5 }
+  draw: # no keys at all in this job and the next
+    needs: [stories, direct]
+    if: always() && needs.stories.outputs.ids != '' && needs.stories.outputs.ids != '[]'
+    strategy: { fail-fast: false, matrix: { id: "${{ fromJSON(needs.stories.outputs.ids) }}" } }
+    runs-on: macos-15
+    timeout-minutes: 45
+    env: { STUDIO_GL: angle, ID: "${{ matrix.id }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v5
+        with: { name: "film-${{ matrix.id }}", path: "studio/films/${{ matrix.id }}" }
+      - run: cd studio && npm ci --no-audit --no-fund > /dev/null && node -e 'import("@remotion/renderer").then((r) => r.ensureBrowser())'
+      - run: node pipeline/film.mjs render "$ID" "$PWD/raw/$ID.mp4"
+      - uses: actions/upload-artifact@v5
+        with: { name: "raw-${{ matrix.id }}", path: raw, retention-days: 2 }
+  finish:
+    needs: [stories, draw]
+    if: always() && needs.stories.outputs.ids != '' && needs.stories.outputs.ids != '[]'
+    strategy: { fail-fast: false, matrix: { id: "${{ fromJSON(needs.stories.outputs.ids) }}" } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env: { ID: "${{ matrix.id }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v5
+        with: { name: "film-${{ matrix.id }}", path: "studio/films/${{ matrix.id }}" }
+      - uses: actions/download-artifact@v5
+        with: { name: "raw-${{ matrix.id }}", path: raw }
+      - run: |
+          bash pipeline/ffmpeg.sh && python3 -m pip install -q --break-system-packages numpy scipy
+          node pipeline/finish.mjs "$ID" "raw/$ID.mp4" "done/$ID"
+          node -e 'const fs=require("fs"),id=process.env.ID,m=JSON.parse(fs.readFileSync(`studio/films/${id}/meta.json`)),r=JSON.parse(fs.readFileSync(`done/${id}/report.json`)); fs.writeFileSync(`done/${id}/meta.json`,JSON.stringify({...m,seconds:r.seconds}))'
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "clip-${{ matrix.id }}", path: done, retention-days: 5 }
+  queue:
+    needs: [stories, finish]
+    if: always() && needs.stories.outputs.ids != '' && needs.stories.outputs.ids != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v5
+        with: { pattern: "clip-*", path: done, merge-multiple: true }
+      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: node pipeline/publish.mjs done
+      - if: always() # planning always happens in its own workflow, one at a time
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run sync.yml --repo "$GITHUB_REPOSITORY" --ref main
