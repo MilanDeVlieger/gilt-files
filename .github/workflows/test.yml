@@ -2,7 +2,7 @@ name: Keten testen
 # The whole chain without Claude and without keys: Michael reads the example film, a Mac draws it, the finish measures it. Nothing goes into the queue.
 on: { workflow_dispatch: {} }
 permissions: { contents: read }
-env: { ID: norm-test }
+env: { ID: norm-test-film }
 jobs:
   voice:
     runs-on: ubuntu-24.04
@@ -17,9 +17,9 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: studio/audio/requirements.txt }
       - run: |
           (bash pipeline/ffmpeg.sh && pip install -q -r studio/audio/requirements.txt) & A=$!; (cd studio && bash audio/get_voice.sh) & B=$!; wait $A || exit 1; wait $B || exit 1
-          mkdir -p studio/films && cp -r studio/examples/alcatraz studio/films/$ID && cd studio && python audio/monologue.py films/$ID/script.txt films/$ID/voice.wav films/$ID/words.json && python checkers/story_check.py films/$ID
+          chmod +x tools/fake-claude.mjs; mkdir -p out; echo '{}' > out/state.json; CLAUDE_BIN="$PWD/tools/fake-claude.mjs" node pipeline/night.mjs stories 1; tail -60 out/prompts.txt | head -45
       - uses: actions/upload-artifact@v5
-        with: { name: film-norm-test, path: studio/films/norm-test, retention-days: 3 }
+        with: { name: film, path: studio/films/norm-test-film, retention-days: 3 }
   draw:
     needs: voice
     runs-on: macos-15
@@ -31,12 +31,12 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - uses: actions/download-artifact@v5
-        with: { name: film-norm-test, path: studio/films/norm-test }
+        with: { name: film, path: studio/films/norm-test-film }
       - run: (cd studio && npm ci --no-audit --no-fund > /dev/null && node -e 'import("@remotion/renderer").then((r) => r.ensureBrowser())') && python3 -m pip install -q --break-system-packages pillow
-      - run: time node pipeline/film.mjs check $ID
+      - run: chmod +x tools/fake-claude.mjs; time CLAUDE_BIN="$PWD/tools/fake-claude.mjs" node pipeline/night.mjs direct $ID; cat out/prompts.txt | head -70
       - run: time node pipeline/film.mjs render $ID "$PWD/raw/$ID.mp4"
       - uses: actions/upload-artifact@v5
-        with: { name: raw, path: "raw\nout/*.jpg\nstudio/films/norm-test/cues.json", retention-days: 3 }
+        with: { name: raw, path: "raw\nout/*.jpg\nstudio/films/norm-test-film/cues.json", retention-days: 3 }
   finish:
     needs: draw
     runs-on: ubuntu-24.04
@@ -45,11 +45,11 @@ jobs:
       - uses: actions/checkout@v5
         with: { persist-credentials: false }
       - uses: actions/download-artifact@v5
-        with: { name: film-norm-test, path: studio/films/norm-test }
+        with: { name: film, path: studio/films/norm-test-film }
       - uses: actions/download-artifact@v5
         with: { name: raw, path: all }
       - run: |
-          cp all/studio/films/norm-test/cues.json studio/films/norm-test/; bash pipeline/ffmpeg.sh && python3 -m pip install -q --break-system-packages numpy scipy
+          cp all/studio/films/norm-test-film/cues.json studio/films/norm-test-film/; bash pipeline/ffmpeg.sh && python3 -m pip install -q --break-system-packages numpy scipy
           time node pipeline/finish.mjs $ID all/raw/$ID.mp4 done/$ID
       - if: always()
         uses: actions/upload-artifact@v5
