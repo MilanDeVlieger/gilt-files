@@ -26,7 +26,7 @@ def match(a, b):  # best correlation over small shifts: a fast camera still matc
 cuts = []
 for i in range(2, len(v) - 2):
     around = np.median(np.r_[d[max(1, i - 6):i], d[i + 1:i + 7]])
-    if d[i] > 0.28 and d[i] > 3.2 * around + 0.05 and match(v[i - 1], v[i]) < 0.6: cuts.append(i)
+    if d[i] > 0.28 and d[i] > 3.2 * around + 0.05 and match(v[i - 1], v[i]) < 0.6 and (np.abs(v[i] - v[i - 1]) > 8).mean() > 0.12: cuts.append(i)  # a lamp or a small screen that lights up is no jump
 still = raw_d < 0.22; run = best = at = 0
 for i in range(1, len(v)):
     run = run + 1 if still[i] else 0

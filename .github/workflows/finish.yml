@@ -5,6 +5,7 @@ on:
     inputs:
       run: { description: "Nummer van de nachtploeg-run", required: true }
       ids: { description: 'Films, bijvoorbeeld ["naam-van-film"]', required: true }
+      soon: { description: "Meteen op het eerstvolgende vrije moment posten", type: boolean, default: false }
 permissions: { contents: read, actions: read }
 concurrency: { group: night, cancel-in-progress: false }
 jobs:
@@ -37,7 +38,7 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/download-artifact@v5
         with: { pattern: "clip-*", path: done, merge-multiple: true }
-      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - env: { GITHUB_TOKEN: "${{ github.token }}", SOON: "${{ inputs.soon }}" }
         run: node pipeline/publish.mjs done
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
