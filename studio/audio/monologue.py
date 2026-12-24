@@ -26,8 +26,8 @@ def master(x):
     x = signal.sosfilt(signal.butter(3, 55, "highpass", fs=SR, output="sos"), x); x = peak(peak(peak(x, 130, 0.9, 2.0), 350, 1.0, -2.0), 3200, 0.9, 2.0)
     e = np.sqrt(signal.sosfiltfilt(signal.butter(1, 9, "lowpass", fs=SR, output="sos"), x * x).clip(1e-9)); th = np.percentile(e[e > 1e-3], 60); return np.tanh(1.2 * x * (np.maximum(e, th) / th) ** -0.4 / np.abs(x).max())
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("text"); a.add_argument("out"); a.add_argument("words"); a.add_argument("--voice", default="am_michael"); a.add_argument("--speed", type=float, default=1.1); a = a.parse_args(); warnings.filterwarnings("ignore")
-    os.makedirs("out/voice", exist_ok=True); ch = parse(open(a.text, encoding="utf8").read()); lead = 0.45 if ch[0][0] == "HOOK" else 0.1; out = [np.zeros(int(lead * SR))]; t = lead;  # half a second for the opening move, before he speaks
+    a = argparse.ArgumentParser(); a.add_argument("text"); a.add_argument("out"); a.add_argument("words"); a.add_argument("--voice", default="am_michael"); a.add_argument("--speed", type=float, default=1.1); a.add_argument("--lead", type=float, help="silence before the first word: 0.05 when the opening is a glitch (he talks through it), else 0.45"); a = a.parse_args(); warnings.filterwarnings("ignore")
+    os.makedirs("out/voice", exist_ok=True); ch = parse(open(a.text, encoding="utf8").read()); lead = a.lead if a.lead is not None else 0.45 if ch[0][0] == "HOOK" else 0.1; out = [np.zeros(int(lead * SR))]; t = lead;  # half a second for the opening move, before he speaks
     words = []; labels = []; drop = None; hush = 0.0; pend = None
     for where, when, W in ch:
         labels.append([round(t, 3), where, when]); txt = " ".join(w for w, _ in W); keep = f"out/voice/{hashlib.md5(f'{a.voice} {a.speed} {txt}'.encode()).hexdigest()}.npz"

@@ -15,7 +15,7 @@ export const opening = (move: Move, o: { land?: number } = {}): Hook => { const 
     fall: (f) => ({ shake: fall(f, L, 13) * 0.045, split: fall(f, L, 7) * 0.7 }),
     freeze: (f) => ({ mono: f < L ? 0 : f < L + 46 ? 1 : 1 - Math.min(1, (f - L - 46) / 14), split: fall(f, L, 6) * 0.5 }),
     rewind: (f) => ({ rewind: f >= L - 15 && f < L ? 1 : 0, tear: f >= L - 15 && f < L ? 0.28 : fall(f, L, 4) * 0.7, split: Math.max(f >= L - 15 && f < L ? 0.5 : 0, fall(f, L, 8)) }) };
-  return { move, land: L, fx: (f) => ({ ...(f > L + 70 ? {} : own[move](f)), flash: fall(f, L, 7) * 0.55 }), sounds: [[0, `hook_${move}`, -3], [L, "gilt_strike", 0]] }; };
+  return { move, land: L, fx: (f) => ({ ...(f > L + 70 ? {} : own[move](f)), flash: fall(f, L, 7) * 0.55 }), sounds: [[0, `hook_${move}`, move === "glitch" ? -7 : -3], [L, "gilt_strike", 0]] }; };
 /** which picture of a row is on: beat(f, [0, 7, 13]) = 0, 1, 2. For things that swap in a glitch or stand closer after every flicker */
 export const turn = (f: number, at: number[]) => { let i = 0; while (i < at.length - 1 && f >= at[i + 1]) i++; return i; };
 /** height of a thing that falls from `h` metres and hits at frame `land`, with one small bounce */

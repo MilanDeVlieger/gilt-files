@@ -1,5 +1,5 @@
 # HOOK |
-This prisoner has no body. He is a fake head with real hair, and tonight he has to fool a guard. [0.85]
+This guard is counting a prisoner who left hours ago. On the pillow lies a head with real hair, but there is nobody under it. [0.85]
 # Alcatraz | June 1962
 This is Alcatraz in June 1962, a prison on a rock in freezing water, which three men want to leave. [0.7]
 # Inside the cells | Six months earlier

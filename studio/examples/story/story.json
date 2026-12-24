@@ -29,8 +29,12 @@
  "hooks_tried": [
   {
    "type": "fake next to real",
-   "text": "This head is fake. The hair is real.",
+   "text": "This guard is counting a prisoner who left hours ago.",
    "chosen": true
+  },
+  {
+   "type": "fake next to real",
+   "text": "This head is fake. The hair is real."
   },
   {
    "type": "wrong expectation",
