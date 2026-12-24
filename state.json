@@ -58,7 +58,7 @@
     "url": "https://www.gutenberg.org/files/15263/15263-h/15263-h.htm"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "queued",
    "made": "2026-12-24T00:56:11.097Z",
    "seconds": 77.6,
    "video": {
@@ -75,26 +75,7 @@
     "sec": 1607.667
    },
    "pin": "2026-12-24T08:00:00.000Z",
-   "posts": {
-    "youtube": {
-     "id": "6b2c6dc219ced2050a81cab6",
-     "due": "2026-12-24T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "5ab4493c96"
-    },
-    "instagram": {
-     "id": "6b2c6dc4a67e7d5caa5fead5",
-     "due": "2026-12-24T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "5ab4493c96"
-    },
-    "tiktok": {
-     "id": "6b2c6dc6fd474052d292bd25",
-     "due": "2026-12-24T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "5ab4493c96"
-    }
-   }
+   "posts": {}
   },
   {
    "id": "wooden-key-pretoria-prison",
@@ -136,7 +117,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T00:56:26.221Z",
-  "notes": []
+  "checked": "2026-12-24T05:49:55.790Z"
  }
 }
