@@ -1,5 +1,18 @@
 {
- "posts": {},
+ "posts": {
+  "man-shipped-in-a-box": {
+   "youtube": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "tiktok": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   }
+  }
+ },
  "days": [
   {
    "d": "2026-12-24",
@@ -20,5 +33,5 @@
    }
   }
  ],
- "updated": "2026-12-24T07:34:17.408Z"
+ "updated": "2026-12-24T08:12:23.896Z"
 }
