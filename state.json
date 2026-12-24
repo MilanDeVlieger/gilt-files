@@ -58,7 +58,7 @@
     "url": "https://www.gutenberg.org/files/15263/15263-h/15263-h.htm"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-24T00:56:11.097Z",
    "seconds": 77.6,
    "video": {
@@ -109,7 +109,7 @@
     "url": "https://hackaday.com/2017/11/10/hacking-when-it-counts-prison-locksmithing"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-24T05:49:35.598Z",
    "seconds": 74.6,
    "video": {
@@ -150,6 +150,9 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T05:49:55.790Z"
+  "checked": "2026-12-24T05:49:55.790Z",
+  "notes": [
+   "The Box Marked This Side Up (youtube): You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
+  ]
  }
 }
