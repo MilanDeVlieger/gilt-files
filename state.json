@@ -284,6 +284,43 @@
     "sec": 1390.667
    },
    "score": 84
+  },
+  {
+   "id": "haren-visitor-clothes-swap",
+   "title": "The Clothes That Walked Out of Prison",
+   "caption": "On December 6, 2026, a family visit at Haren prison in Brussels ended with one person too few inside. Based on Belgian, Dutch and international news reports up to mid-December 2026.",
+   "hashtags": [
+    "#shorts",
+    "#truecrime",
+    "#prisonescape",
+    "#belgium",
+    "#brussels",
+    "#truestory"
+   ],
+   "comment": "Which check should have stopped this: the fingerprint, the exit door or the guard in the corridor?",
+   "news": {
+    "topic": "De ontsnapping van Jessica Lancini uit de gevangenis van Haren, december 2026",
+    "url": "https://nos.nl/artikel/2642795-belgische-die-uit-gevangenis-ontsnapte-op-europese-opsporingslijst-gezet"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-24T09:33:40.613Z",
+   "seconds": 85.6,
+   "score": 73,
+   "video": {
+    "asset": 933587796,
+    "bytes": 88767828,
+    "url": "https://github.com/MilanDeVlieger/gilt-files/releases/download/clips-2026-12/haren-visitor-clothes-swap.mp4"
+   },
+   "use": {
+    "turns": 171,
+    "in": 62,
+    "cacheRead": 2631391,
+    "cacheWrite": 301497,
+    "out": 148305,
+    "usd": 7.439,
+    "sec": 1420
+   }
   }
  ],
  "runs": [],
