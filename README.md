@@ -13,7 +13,11 @@ Dashboard: https://milandevlieger.github.io/gilt-files/
 
 `Keten testen` draait alles behalve Claude met de voorbeeldfilm. De stemmodellen worden tijdens de run gedownload en staan niet in de repo.
 
+## YouTube
+Buffer mag met een gratis account één clip per dag op YouTube zetten. Elke clip krijgt van de nachtploeg een score; de beste opent de dag (09:00) en gaat ook naar YouTube. De andere staan in de app onder "Zelf op YouTube posten". Instagram en TikTok krijgen alles vanzelf.
+
 ## Veiligheid
+- Nooit dubbel: een post wordt pas vergeten als Buffer zelf, op nummer gevraagd, zegt dat hij weg is. Geeft Buffer een onvolledige lijst, dan wordt er niets nieuws gemaakt.
 - Er wordt alleen gepost op Buffer-accounts met het ingestelde woord (standaard `gilt`) in de naam, zodat clips nooit op een ander kanaal belanden.
 - Sleutels staan als repository secrets: `BUFFER_API_KEY` en `CLAUDE_CODE_OAUTH_TOKEN`.
 

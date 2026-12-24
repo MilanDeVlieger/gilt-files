@@ -11,6 +11,8 @@ Today is {{DATE}}. Choose and write {{COUNT}} new film(s) for Gilt Files: true h
 What did best so far (learn from the pattern, do not copy):
 {{BEST}}
 
+5. Give every film an honest score from 1 to 100: how likely is a stranger to stop, stay to the end and watch again? Up to 30 for the hook (one strange object, you need the answer), 25 for the drop (does it hit without explanation?), 20 for how many people know or care about the place or the thing, 15 for how clear it is after one hearing, 10 for the last line. The best of the night opens the day and goes to YouTube, so never the same number twice.
+
 Script format: `# HOOK |` first, then a chapter per place or time: `# where | when` (at most 26 characters each; also the label on screen), at least four of these besides the hook. After every sentence a silence in seconds: `[0.25]` between two steps of one thought, `[0.4]` normal, `[0.85]` at the end of a chapter or after something frightening. At least five silences of 0.8 or more; together no more than 24 s. Exactly one `[!1.9]`: the held breath right before the drop, after the sentence that lets it happen. The two or three short lines right after the drop end with `[~]` (the next line waits for the beat). 135-170 words, of which 85-105 before `[!1.9]`: the drop falls at 50-66 % of the film. Numbers as people say them. A chapter is at most 350 characters. No quotes, no dashes in the middle of sentences, no abbreviations that sound odd when read aloud.
 The norm, for its form only (never this story again):
 {{EXAMPLE_SCRIPT}}
@@ -19,4 +21,4 @@ And its story file, for the form:
 {{EXAMPLE_STORY}}
 
 Write {{OUT}} as JSON, nothing else:
-{"films": [{"id": "three-to-five-words-with-dashes", "title": "4-9 words, true, makes curious, no spoiler", "caption": "1-2 sober sentences for under the video, without the ending", "hashtags": ["#shorts", "#truecrime or #history", "4-6 more"], "comment": "a question to pin that people want to answer", "topic": {"nl": "the subject in Dutch, max 12 words", "url": "your best source"}, "hero": "the hero objects and how they look, for the director", "places": "which places, which person is where", "story": {…exactly the fields of the example story file…}, "script": ["# HOOK |", "…one line per item…"]}]}
+{"films": [{"id": "three-to-five-words-with-dashes", "score": 74, "title": "4-9 words, true, makes curious, no spoiler", "caption": "1-2 sober sentences for under the video, without the ending", "hashtags": ["#shorts", "#truecrime or #history", "4-6 more"], "comment": "a question to pin that people want to answer", "topic": {"nl": "the subject in Dutch, max 12 words", "url": "your best source"}, "hero": "the hero objects and how they look, for the director", "places": "which places, which person is where", "story": {…exactly the fields of the example story file…}, "script": ["# HOOK |", "…one line per item…"]}]}
