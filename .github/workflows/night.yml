@@ -2,7 +2,7 @@ name: Nachtploeg
 # Claude finds and writes true stories, Michael reads them, Claude directs each film, a Mac draws it, and the clip goes into the queue of the app.
 on:
   # The nightly start stays off until the owner has approved the first clip. Then: schedule: [{ cron: "7 1 * * *" }]
-  workflow_dispatch: { inputs: { count: { description: "Aantal clips (leeg = volgens planning)", required: false, default: "" } } }
+  workflow_dispatch: { inputs: { count: { description: "Aantal clips (leeg = volgens planning)", required: false, default: "" }, soon: { description: "Meteen op de eerstvolgende vrije momenten posten, zonder kijktijd", type: boolean, default: false } } }
 permissions: { contents: read }
 concurrency: { group: night, cancel-in-progress: false }
 env: { CLAUDE_MODEL: "${{ vars.CLAUDE_MODEL || 'claude-opus-5-6' }}", CLAUDE_EFFORT: "${{ vars.CLAUDE_EFFORT || 'medium' }}" }
@@ -121,7 +121,7 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/download-artifact@v5
         with: { pattern: "clip-*", path: done, merge-multiple: true }
-      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - env: { GITHUB_TOKEN: "${{ github.token }}", SOON: "${{ inputs.soon }}" }
         run: node pipeline/publish.mjs done
       - if: always() # planning always happens in its own workflow, one at a time
         env: { GH_TOKEN: "${{ github.token }}" }
