@@ -1,0 +1,44 @@
+name: Afwerken
+# Finishes films that were drawn in an earlier night run but did not reach the queue. No Claude, so no usage.
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: "Nummer van de nachtploeg-run", required: true }
+      ids: { description: 'Films, bijvoorbeeld ["naam-van-film"]', required: true }
+permissions: { contents: read, actions: read }
+concurrency: { group: night, cancel-in-progress: false }
+jobs:
+  finish:
+    strategy: { fail-fast: false, matrix: { id: "${{ fromJSON(inputs.ids) }}" } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env: { ID: "${{ matrix.id }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v5
+        with: { name: "film-${{ matrix.id }}", path: "studio/films/${{ matrix.id }}", run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v5
+        with: { name: "raw-${{ matrix.id }}", path: raw, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
+      - run: |
+          bash pipeline/ffmpeg.sh && python3 -m pip install -q --break-system-packages numpy scipy
+          node pipeline/finish.mjs "$ID" "raw/$ID.mp4" "done/$ID"
+          node -e 'const fs=require("fs"),id=process.env.ID,m=JSON.parse(fs.readFileSync(`studio/films/${id}/meta.json`)),r=JSON.parse(fs.readFileSync(`done/${id}/report.json`)); fs.writeFileSync(`done/${id}/meta.json`,JSON.stringify({...m,seconds:r.seconds}))'
+      - uses: actions/upload-artifact@v5
+        with: { name: "clip-${{ matrix.id }}", path: done, retention-days: 5 }
+  queue:
+    needs: finish
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v5
+        with: { pattern: "clip-*", path: done, merge-multiple: true }
+      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: node pipeline/publish.mjs done
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run sync.yml --repo "$GITHUB_REPOSITORY" --ref main

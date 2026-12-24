@@ -136,6 +136,8 @@ def main(voice, cues, out):
     ge = int(0.6 * SR); gain[iE - 1: iE + ge] = np.linspace(gain[iE - 2], gain[min(n - 1, iE + ge)], ge + 1); mus = mus * gain
     ev = np.sqrt(np.maximum(0, signal.sosfiltfilt(signal.butter(2, 3, "lowpass", fs=SR, output="sos"), v.mean(0) ** 2))); talk = np.clip(ev / (np.percentile(ev[ev > ev.max() * 0.05], 60)), 0, 1); hot = (s >= D) & (s < E); duck = 1 - talk * np.where(hot, 0.7, 0.42); bed = mus * duck + fx * (1 - talk * 0.3); vo = v * np.where(hot, 1.4, 1.0); mix = vo + bed; e = int(0.6 * SR); mix[:, -e:] *= np.linspace(1, 0, e)
     for _ in range(4): mix = soft_limit(normalize(mix, -14), -2.0)
+    for top in (-2.5, -3.0, -3.5, -4.0):  # a sharp effect can still peek above the ceiling between two samples
+        if true_peak(mix) > -1.2: mix = soft_limit(mix, top)
     write_wav(out, mix); ok = True
     def say(name, good, msg):
         nonlocal ok; ok &= bool(good); print(f"{name}: {msg} -> {'PASS' if good else 'FAIL'}")
