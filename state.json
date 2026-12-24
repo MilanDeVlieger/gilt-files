@@ -229,6 +229,43 @@
     "usd": 7.114,
     "sec": 1487.667
    }
+  },
+  {
+   "id": "homemade-balloon-border-escape",
+   "title": "The Aircraft Made With Needle and Thread",
+   "caption": "East Germany, 1979. Two families sew a balloon at home and wait for the right night to fly over the border.",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#coldwar",
+    "#escape",
+    "#eastgermany",
+    "#balloon",
+    "#truestory"
+   ],
+   "comment": "Would you have stepped onto that platform after the first flight failed?",
+   "news": {
+    "topic": "Twee gezinnen vluchten met een zelfgemaakte luchtballon uit de DDR, 1979",
+    "url": "https://en.wikipedia.org/wiki/East_German_balloon_escape"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-24T08:30:13.018Z",
+   "seconds": 81.8,
+   "video": {
+    "asset": 933300197,
+    "bytes": 88538774,
+    "url": "https://github.com/MilanDeVlieger/gilt-files/releases/download/clips-2026-12/homemade-balloon-border-escape.mp4"
+   },
+   "use": {
+    "turns": 108.667,
+    "in": 44.667,
+    "cacheRead": 2801804.667,
+    "cacheWrite": 278790,
+    "out": 148420.333,
+    "usd": 6.749,
+    "sec": 1390.667
+   }
   }
  ],
  "runs": [],
