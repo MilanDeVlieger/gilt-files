@@ -58,7 +58,7 @@
     "url": "https://www.gutenberg.org/files/15263/15263-h/15263-h.htm"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "posted",
    "made": "2026-12-24T00:56:11.097Z",
    "seconds": 77.6,
    "video": {
@@ -79,14 +79,23 @@
     "instagram": {
      "id": "6b2ccb03f4651c6202e0bbef",
      "due": "2026-12-24T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "5ab4493c96"
+     "status": "sent",
+     "hash": "5ab4493c96",
+     "url": "https://www.instagram.com/reel/DhUuUjQh9Kq/"
     },
     "tiktok": {
      "id": "6b2ccb042880381f194010f8",
      "due": "2026-12-24T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "5ab4493c96"
+     "status": "sent",
+     "hash": "5ab4493c96",
+     "url": "https://tiktok.com/@gilt_files/video/7722777376240815393"
+    },
+    "youtube": {
+     "id": "6b2c6dc219ced2050a81cab6",
+     "due": "2026-12-24T08:00:00.000Z",
+     "status": "sent",
+     "hash": "5ab4493c96",
+     "url": "https://www.youtube.com/shorts/MK9KMMxBfFw"
     }
    }
   },
@@ -125,15 +134,31 @@
     "usd": 7.225,
     "sec": 1324
    },
-   "posts": {}
+   "posts": {
+    "youtube": {
+     "id": "6b2cb290a67e7d5caa728b69",
+     "due": "2026-12-25T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "ea1587a869"
+    },
+    "instagram": {
+     "id": "6b2cb292f3f624c49fbe90b0",
+     "due": "2026-12-25T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "ea1587a869"
+    },
+    "tiktok": {
+     "id": "6b2cb293f4651c6202d92f98",
+     "due": "2026-12-25T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "ea1587a869"
+    }
+   }
   }
  ],
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T07:34:17.408Z",
-  "notes": [
-   "The Box Marked This Side Up (youtube): You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
-  ]
+  "checked": "2026-12-24T08:12:23.896Z"
  }
 }
