@@ -191,7 +191,8 @@
      "status": "scheduled",
      "hash": "ebd3f2d4c5"
     }
-   }
+   },
+   "score": 88
   },
   {
    "id": "golden-salt-cellar-vienna",
@@ -228,7 +229,8 @@
     "out": 175227.333,
     "usd": 7.114,
     "sec": 1487.667
-   }
+   },
+   "score": 76
   },
   {
    "id": "homemade-balloon-border-escape",
@@ -265,7 +267,8 @@
     "out": 148420.333,
     "usd": 6.749,
     "sec": 1390.667
-   }
+   },
+   "score": 84
   }
  ],
  "runs": [],
