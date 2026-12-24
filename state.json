@@ -58,7 +58,7 @@
     "url": "https://www.gutenberg.org/files/15263/15263-h/15263-h.htm"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-24T00:56:11.097Z",
    "seconds": 77.6,
    "video": {
@@ -131,6 +131,9 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T07:34:17.408Z"
+  "checked": "2026-12-24T07:34:17.408Z",
+  "notes": [
+   "The Box Marked This Side Up (youtube): You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
+  ]
  }
 }
