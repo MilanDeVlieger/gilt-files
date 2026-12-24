@@ -213,7 +213,7 @@
     "url": "https://nos.nl/artikel/2642795-belgische-die-uit-gevangenis-ontsnapte-op-europese-opsporingslijst-gezet"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "posted",
    "made": "2026-12-24T09:33:40.613Z",
    "seconds": 85.6,
    "score": 73,
@@ -236,14 +236,23 @@
     "instagram": {
      "id": "6b2d00ea19ced2050aaf1a22",
      "due": "2026-12-24T11:34:00.000Z",
-     "status": "scheduled",
-     "hash": "7031b35a1a"
+     "status": "sent",
+     "hash": "7031b35a1a",
+     "url": "https://www.instagram.com/reel/DhVG6XQiU0R/"
     },
     "tiktok": {
      "id": "6b2d00ebfbf01ead730b5910",
      "due": "2026-12-24T11:34:00.000Z",
-     "status": "scheduled",
-     "hash": "7031b35a1a"
+     "status": "sent",
+     "hash": "7031b35a1a",
+     "url": "https://tiktok.com/@gilt_files/video/7722832471141780769"
+    },
+    "youtube": {
+     "id": "6b2d02a79902f365206da6df",
+     "due": "2026-12-24T11:30:25.000Z",
+     "status": "sent",
+     "hash": "7031b35a1a",
+     "url": "https://www.youtube.com/shorts/EljsQ4f0Hz0"
     }
    },
    "pin": "2026-12-24T11:34:00.000Z"
@@ -342,7 +351,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T11:24:13.102Z",
-  "notes": []
+  "checked": "2026-12-24T12:24:54.137Z"
  }
 }
