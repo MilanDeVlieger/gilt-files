@@ -1,6 +1,6 @@
 Direct the film "{{TITLE}}" ({{ID}}). The narrator is recorded: {{SECONDS}} s, {{FRAMES}} frames, the drop at frame {{DROP}} ({{PERCENT}} %).
 
-Script with the frame on which each sentence starts:
+Script with the frame on which each sentence and each part of a sentence starts:
 {{SCRIPT}}
 
 What matters: {{WHY}}

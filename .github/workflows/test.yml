@@ -2,7 +2,7 @@ name: Keten testen
 # The whole chain without Claude and without keys: Michael reads the example film, a Mac draws it, the finish measures it. Nothing goes into the queue.
 on: { workflow_dispatch: {} }
 permissions: { contents: read }
-env: { ID: norm-test-film }
+env: { ID: norm-test-film, STORY_FORM: old } # the example film with pictures still has the older, shorter sentences
 jobs:
   voice:
     runs-on: ubuntu-24.04
