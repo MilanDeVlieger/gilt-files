@@ -49,6 +49,13 @@
     "likes": 0,
     "comments": 0
    }
+  },
+  "buried-gold-salt-cellar": {
+   "tiktok": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   }
   }
  },
  "days": [
@@ -71,5 +78,5 @@
    }
   }
  ],
- "updated": "2026-12-24T12:31:13.461Z"
+ "updated": "2026-12-24T12:31:49.382Z"
 }
