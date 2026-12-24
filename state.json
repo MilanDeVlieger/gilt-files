@@ -9,7 +9,7 @@
   ],
   "tz": "Europe/Brussels",
   "perNight": 3,
-  "paused": true,
+  "paused": false,
   "generate": true,
   "wish": "",
   "platforms": {
