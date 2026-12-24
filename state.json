@@ -232,14 +232,7 @@
     "sec": 1420
    },
    "moved": true,
-   "posts": {
-    "tiktok": {
-     "id": "6b2cea00cf4001168b6b0d73",
-     "due": "2026-12-25T11:30:00.000Z",
-     "status": "scheduled",
-     "hash": "7031b35a1a"
-    }
-   },
+   "posts": {},
    "pin": "2026-12-24T11:34:00.000Z"
   },
   {
