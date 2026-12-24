@@ -156,7 +156,7 @@
     "url": "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-24T08:25:01.716Z",
    "seconds": 75.2,
    "video": {
@@ -197,6 +197,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T08:25:22.762Z"
+  "checked": "2026-12-24T08:25:22.762Z",
+  "notes": []
  }
 }
