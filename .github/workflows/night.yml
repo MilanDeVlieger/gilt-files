@@ -2,7 +2,7 @@ name: Nachtploeg
 # Claude finds and writes true stories, Michael reads them, Claude directs each film, a Mac draws it, and the clip goes into the queue of the app.
 on:
   # The nightly start stays off until the owner has approved the first clip. Then: schedule: [{ cron: "7 1 * * *" }]
-  workflow_dispatch: { inputs: { count: { description: "Aantal clips (leeg = volgens planning)", required: false, default: "" }, soon: { description: "Meteen op de eerstvolgende vrije momenten posten, zonder kijktijd", type: boolean, default: false } } }
+  workflow_dispatch: { inputs: { count: { description: "Aantal clips (leeg = volgens planning)", required: false, default: "" }, order: { description: "Onderwerp van de clip (leeg = Claude kiest)", required: false, default: "" }, soon: { description: "Meteen op de eerstvolgende vrije momenten posten, zonder kijktijd", type: boolean, default: false } } }
 permissions: { contents: read }
 concurrency: { group: night, cancel-in-progress: false }
 env: { CLAUDE_MODEL: "${{ vars.CLAUDE_MODEL || 'claude-opus-5-6' }}", CLAUDE_EFFORT: "${{ vars.CLAUDE_EFFORT || 'medium' }}" }
@@ -33,7 +33,7 @@ jobs:
           { command -v bwrap && command -v socat; } > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq bubblewrap socat > /dev/null; }
           printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null; sudo apparmor_parser -r /etc/apparmor.d/bwrap
       - if: steps.gate.outputs.count != '0'
-        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", DAY: "${{ steps.gate.outputs.day }}", COUNT: "${{ steps.gate.outputs.count }}" }
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", ORDER: "${{ inputs.order }}", DAY: "${{ steps.gate.outputs.day }}", COUNT: "${{ steps.gate.outputs.count }}" }
         run: |
           [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] && unset ANTHROPIC_API_KEY || unset CLAUDE_CODE_OAUTH_TOKEN
           node pipeline/night.mjs stories "$COUNT"
