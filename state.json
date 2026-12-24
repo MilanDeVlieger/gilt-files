@@ -380,7 +380,7 @@
     "url": "https://www.tt.com/artikel/6559114/ein-salzfass-hielt-die-republik-in-atem"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-24T12:30:56.647Z",
    "seconds": 81.7,
    "score": 77,
@@ -419,6 +419,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T12:31:13.461Z"
+  "checked": "2026-12-24T12:31:13.461Z",
+  "notes": []
  }
 }
