@@ -7,7 +7,12 @@
     "comments": 0
    },
    "tiktok": {
-    "views": 0,
+    "views": 258,
+    "likes": 8,
+    "comments": 0
+   },
+   "instagram": {
+    "views": 258,
     "likes": 0,
     "comments": 0
    }
@@ -38,8 +43,13 @@
     "comments": 0
    },
    "tiktok": {
-    "views": 0,
-    "likes": 0,
+    "views": 74,
+    "likes": 1,
+    "comments": 0
+   },
+   "instagram": {
+    "views": 211,
+    "likes": 1,
     "comments": 0
    }
   },
@@ -52,13 +62,18 @@
   },
   "buried-gold-salt-cellar": {
    "tiktok": {
-    "views": 0,
-    "likes": 0,
+    "views": 80,
+    "likes": 4,
     "comments": 0
    },
    "youtube": {
     "views": 0,
     "likes": 0,
+    "comments": 0
+   },
+   "instagram": {
+    "views": 145,
+    "likes": 1,
     "comments": 0
    }
   }
@@ -81,7 +96,25 @@
     "likes": 0,
     "comments": 0
    }
+  },
+  {
+   "d": "2026-12-25",
+   "youtube": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "instagram": {
+    "views": 614,
+    "likes": 2,
+    "comments": 0
+   },
+   "tiktok": {
+    "views": 412,
+    "likes": 13,
+    "comments": 0
+   }
   }
  ],
- "updated": "2026-12-24T18:08:21.223Z"
+ "updated": "2026-12-24T23:07:53.977Z"
 }
