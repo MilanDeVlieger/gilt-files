@@ -238,6 +238,12 @@
      "due": "2026-12-24T11:34:00.000Z",
      "status": "scheduled",
      "hash": "7031b35a1a"
+    },
+    "tiktok": {
+     "id": "6b2d00ebfbf01ead730b5910",
+     "due": "2026-12-24T11:34:00.000Z",
+     "status": "scheduled",
+     "hash": "7031b35a1a"
     }
    },
    "pin": "2026-12-24T11:34:00.000Z"
