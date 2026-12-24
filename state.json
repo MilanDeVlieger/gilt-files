@@ -178,6 +178,12 @@
      "due": "2026-12-25T08:00:00.000Z",
      "status": "scheduled",
      "hash": "ebd3f2d4c5"
+    },
+    "instagram": {
+     "id": "6b2cd8fd19ced2050aa18dd1",
+     "due": "2026-12-25T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "ebd3f2d4c5"
     }
    },
    "score": 88,
