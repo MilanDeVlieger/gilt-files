@@ -213,7 +213,7 @@
     "url": "https://nos.nl/artikel/2642795-belgische-die-uit-gevangenis-ontsnapte-op-europese-opsporingslijst-gezet"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-24T09:33:40.613Z",
    "seconds": 85.6,
    "score": 73,
@@ -266,7 +266,7 @@
     "url": "https://www.tt.com/artikel/6559114/ein-salzfass-hielt-die-republik-in-atem"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "queued",
    "made": "2026-12-24T08:29:47.645Z",
    "seconds": 76.6,
    "video": {
@@ -328,6 +328,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T09:46:29.027Z"
+  "checked": "2026-12-24T09:46:29.027Z",
+  "notes": []
  }
 }
