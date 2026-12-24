@@ -2,6 +2,7 @@
  "settings": {
   "match": "gilt",
   "review": 24,
+  "youtube": 1,
   "slots": [
    "09:00",
    "12:30",
@@ -176,7 +177,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T08:18:29.227Z",
-  "notes": []
+  "checked": "2026-12-24T08:25:22.762Z"
  }
 }
