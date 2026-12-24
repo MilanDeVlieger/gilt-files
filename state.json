@@ -172,7 +172,14 @@
     "usd": 8.574,
     "sec": 1698
    },
-   "posts": {},
+   "posts": {
+    "youtube": {
+     "id": "6b2cd8fbcf4001168b6519f0",
+     "due": "2026-12-25T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "ebd3f2d4c5"
+    }
+   },
    "score": 88,
    "pin": "2026-12-25T08:00:00.000Z"
   },
