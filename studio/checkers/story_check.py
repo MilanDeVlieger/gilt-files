@@ -22,7 +22,9 @@ say("ARC", all(s.get(k) for k in ("person", "want", "obstacle", "turn", "price",
 say("RECONSTRUCTION", len(s.get("reconstruction", [])) >= 1, "what the pictures invent is written down")
 h = s.get("hooks_tried", []); say("HOOKS", len(h) >= 6 and len({x["type"] for x in h}) >= 3 and sum(bool(x.get("chosen")) for x in h) == 1, f"{len(h)} hooks of {len({x['type'] for x in h})} types, one chosen (at least 6 of 3)")
 n = len(txt.split()); flow = bool(chap) and os.environ.get("STORY_FORM") != "old"; say("LENGTH", (150 if flow else 60) <= n <= (222 if flow else 185), f"{n} words ({'150-222' if flow else '60-185'})")
-say("HOOK LINE", len(sent[0].split()) <= (16 if flow else 12), f"{len(sent[0].split())} words (at most {16 if flow else 12}): {sent[0]}")
+say("HOOK LINE", len(sent[0].split()) <= (11 if flow else 12), f"{len(sent[0].split())} words (at most {11 if flow else 12}): {sent[0]}")
+if flow:  # a stranger is already scrolling: the first words must hit, not introduce
+    raw = open(os.path.join(d, "script.txt"), encoding="utf8").read(); hk = re.sub(r"\[[^\]]*\]", "", re.split(r"^#.*$", raw, flags=re.M)[1]).split(); polite = re.match(r"(In|On|At|During|Once|Meet|Imagine|Welcome|This is|It was|It is|There (?:is|was|are|were)|Did you|Have you|What if|Today we|The story|\d)\b", sent[0]); say("HOOK HITS", len(hk) <= 26 and not polite, f"the hook has {len(hk)} words (at most 26); " + (f"it starts politely with '{polite.group(0)}': begin with the impossible thing itself" if polite else "no polite introduction"))
 LINK = {"time": "when while as soon as|until|before|after|once|by the time|by then|meanwhile|since|as long as|the moment|every time|still|now|then|later|earlier", "cause": "because|which means|that is why|that's why|so that|therefore|since then|thanks to|so|which is why", "contrast": "but|although|even though|yet|instead|except|however|even when|even if|despite|rather than|only", "condition": "if|unless|otherwise|whether|in case|without", "detail": "who|which|where|whose|with|whom"}; LINK["time"] = "when|while|as soon as|" + LINK["time"].split("as soon as|", 1)[1]
 if flow:  # does it run like a told story? A chain of sentences: linked, long and short in turn, never a list of statements
     words = lambda x: len(x.split()); low = " " + re.sub(r"[^a-z0-9' ]+", " ", txt.lower()) + " "; after = set(); body = []
@@ -52,5 +54,5 @@ if directed:
 wp = os.path.join(d, "words.json")
 if os.path.exists(wp):
     w = json.load(open(wp, encoding="utf8")); T = w[-1]["b"]; tp = os.path.join(d, "timing.json"); D = json.load(open(tp))["drop"] / 30 if os.path.exists(tp) else -1; q = max((b["a"] - a["b"], a["w"]) for a, b in zip(w, w[1:]) if not a["b"] <= D <= b["a"])
-    say("VOICE", len(w) == n and T <= (85 if directed else 75) and w[0]["a"] <= 0.35 and q[0] <= 1.8, f"{len(w)}/{n} words timed, {T:.1f} s, first word at {w[0]['a']:.2f} s, {n / T * 60:.0f} words per minute, longest silence {q[0]:.2f} s after '{q[1]}'")
+    say("VOICE", len(w) == n and T <= (85 if directed else 75) and w[0]["a"] <= (0.7 if chap else 0.35) and q[0] <= 1.8, f"{len(w)}/{n} words timed, {T:.1f} s, first word at {w[0]['a']:.2f} s, {n / T * 60:.0f} words per minute, longest silence {q[0]:.2f} s after '{q[1]}'")
 print("RESULT:", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)

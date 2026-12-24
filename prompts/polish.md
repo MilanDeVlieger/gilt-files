@@ -7,7 +7,7 @@ This is how a finished script sounds (for the sound only):
 {{EXAMPLE_SCRIPT}}
 
 Ask yourself, line by line, and be hard:
-1. After the first two sentences: do I see one thing in front of me, do I understand it at once, and do I want to know more? A riddle that needs a second hearing is no hook.
+1. The opening. My thumb is already moving: does the first sentence (at most 11 words) claim something impossible or threatening that I understand at once? Does the picture in `opening` show it on frame 0, without sound? A polite start (a place, a date, a name, "this is") is no hook, and neither is a riddle that needs a second hearing. Rewrite the hook (at most 26 words) and `opening` together when they can hit harder; keep the move unless it does not fit.
 2. Do I follow ONE person (or one group) from the first chapter to the last? I must know early who it is, what she wants and what stands in the way. Call her by her name or by one fixed title, and let her act: she waits, tries, walks, chooses.
 3. Is every sentence the answer to a question that the sentence before it raised? If I can swap two sentences without damage, they are a list: tie them together or drop one.
 4. Is it chopped into pieces? Five or six chapters including the hook are enough. A chapter of one sentence is only right when it is a blow. Weave the place and the time into the action ("On a Sunday in December, she walks into the visiting room...") instead of announcing them ("This is...", "On December 6...").

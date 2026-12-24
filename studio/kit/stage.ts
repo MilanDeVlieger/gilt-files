@@ -9,7 +9,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import type { V3 } from "./figure";
 import { ramp } from "./motion";
 import type { Cam } from "./camera";
-import { Mirrors } from "./mirror";
+import { Mirrors } from "./mirror"; import { CALM, type Fx } from "./hook";
 
 type Fn<T> = T | ((f: number) => T);
 const val = <T,>(x: Fn<T>, f: number): T => (typeof x === "function" ? (x as (f: number) => T)(f) : x);
@@ -33,15 +33,21 @@ export class Stage {
     const N = 420, p = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) p[i] = (Math.abs(Math.sin(i * 127.1 + 11.7) * 43758.5) % 1) * 8; const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
     this.dust = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Vector3() }, t: { value: 0 }, k: { value: 1 }, h: { value: h } }, vertexShader: "uniform vec3 c;uniform float t,h;varying float a;void main(){vec3 q=position+vec3(sin(t*.3+position.y*3.)*.2,t*.06,cos(t*.25+position.x*2.)*.2);q=mod(q-c+4.,8.)-4.+c;vec4 p=viewMatrix*vec4(q,1.);a=smoothstep(.4,1.2,-p.z)*smoothstep(4.,2.,-p.z);gl_PointSize=h*.0035/max(.3,-p.z)*1.6;gl_Position=projectionMatrix*p;}", fragmentShader: "uniform float k;varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(.5,.5,.48)*a*k*smoothstep(.5,.0,d),1.);}" })); this.dust.frustumCulled = false; scene.add(this.dust);
     this.comp = new EffectComposer(gl, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType })); this.comp.setPixelRatio(1); this.comp.setSize(w, h); this.lens = new LensPass(scene, cam, w, h); this.comp.addPass(this.lens); this.bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), 0.34, 0.55, 1.15); this.comp.addPass(this.bloom);
-    this.grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, f: { value: 0 }, expo: { value: 1 }, sat: { value: 1 }, con: { value: 0 }, tint: { value: new THREE.Color("#fff") } }, vertexShader: "varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}",
-      fragmentShader: `uniform sampler2D tDiffuse;uniform float f,expo,sat,con;uniform vec3 tint;varying vec2 u;
+    this.grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, f: { value: 0 }, expo: { value: 1 }, sat: { value: 1 }, con: { value: 0 }, tint: { value: new THREE.Color("#fff") }, tear: { value: 0 }, split: { value: 0 }, zoom: { value: 0 }, flash: { value: 0 }, lit: { value: 1 }, mono: { value: 0 }, rew: { value: 0 } }, vertexShader: "varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}",
+      fragmentShader: `uniform sampler2D tDiffuse;uniform float f,expo,sat,con,tear,split,zoom,flash,lit,mono,rew;uniform vec3 tint;varying vec2 u;
       float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
       vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-      void main(){vec2 d=u-.5;float r=dot(d*vec2(.8,1.),d*vec2(.8,1.));vec3 c;c.r=texture2D(tDiffuse,u+d*r*.006).r;c.g=texture2D(tDiffuse,u).g;c.b=texture2D(tDiffuse,u-d*r*.006).b;
-      c*=expo*tint*(1.-r*.85);c=aces(c*.92);vec3 cs=pow(max(c,0.),vec3(1./2.2));cs=mix(cs,smoothstep(vec3(.03),vec3(.93),cs),con);c=pow(cs,vec3(2.2));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c=mix(vec3(1.055)*pow(max(c,0.),vec3(1./2.4))-.055,c*12.92,step(c,vec3(.0031308)));
+      vec3 G(vec2 p,vec2 a){return vec3(texture2D(tDiffuse,p+a).r,texture2D(tDiffuse,p).g,texture2D(tDiffuse,p-a).b);}
+      void main(){vec2 d=u-.5,p=u;float r=dot(d*vec2(.8,1.),d*vec2(.8,1.)),k=floor(f/2.);
+      if(tear>.001){float n=5.+floor(h(vec2(k,3.))*22.),s=floor(u.y*n),q=h(vec2(s+1.,k+7.));if(q>.45)p.x+=(h(vec2(k+2.,s+5.))-.5)*tear*.42;float w=h(vec2(floor(u.y*7.)+floor(u.x*4.)*9.,k+1.));if(w>.9)p.y+=(w-.95)*tear*1.6;p=fract(p);}
+      if(rew>.001){float y=fract(u.y*1.4+f*.13);p.x=fract(p.x+rew*(.012*sin(u.y*60.+f*2.)+.09*smoothstep(.86,1.,y)));}
+      vec2 a=d*r*.006+vec2(split*.034,0.);vec3 c=G(p,a);
+      if(zoom>.001){c=vec3(0.);for(int i=0;i<14;i++){c+=min(G(.5+(p-.5)*(1.-zoom*.3*float(i)/13.),a),vec3(4.));}c/=14.;}
+      c*=expo*tint*(1.-r*.85);c=aces(c*.92);vec3 cs=pow(max(c,0.),vec3(1./2.2));cs=mix(cs,smoothstep(vec3(.03),vec3(.93),cs),con);c=pow(cs,vec3(2.2));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);if(mono>.001){float g=smoothstep(.12,.4,(c.r-c.b)/max(c.r,.02))*smoothstep(.32,.6,c.g/max(c.r,.02));c=mix(c,mix(vec3(l)*.72,c*1.12,g),mono);}c*=mix(1.,.72+.5*step(.5,fract(u.y*170.)),rew);c=(c*(1.+flash*.5)+vec3(1.,.6,.14)*flash*(.05+.75*l))*lit;c=mix(vec3(1.055)*pow(max(c,0.),vec3(1./2.4))-.055,c*12.92,step(c,vec3(.0031308)));
       c+=(h(floor(gl_FragCoord.xy/1.5)+mod(f,97.)*1.37)-.5)*.045*(1.-l*.6);gl_FragColor=vec4(c,1.);}` }); this.comp.addPass(this.grade);
   }
-  update(f: number, c: Cam) {
+  update(f: number, c: Cam, fx: Fx = CALM) {
+    const e = this.grade.uniforms; e.tear.value = fx.tear; e.split.value = fx.split; e.zoom.value = fx.zoom; e.flash.value = fx.flash; e.lit.value = fx.lit; e.mono.value = fx.mono; e.rew.value = fx.rewind;
     const used = { sh: 0, sp: 0, pt: 0 }, live: [LightCue, number][] = [];
     for (const q of this.cues) { const n = q.fade ?? 8, a = (q.f0 === undefined ? 1 : ramp(f, q.f0 - n, q.f0)) * (q.f1 === undefined ? 1 : 1 - ramp(f, q.f1, q.f1 + n)), P = a * val(q.power, f); if (q.beam) this.beam(q, f, P > 1e-3 ? a * q.beam * Math.min(1, P) : 0); if (P > 1e-3) live.push([q, P]); }
     this.live = live.map(([q, P]) => ({ pos: val(q.pos, f), to: q.to && val(q.to, f), color: new THREE.Color(val(q.color, f)), power: P }));

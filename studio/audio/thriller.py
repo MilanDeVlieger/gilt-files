@@ -75,6 +75,17 @@ FX.update({  # everyday things for heists and escapes
  "GATE_SLAMS": lambda: room(1.5 * np.tanh(2.2 * sweep(160, 36, 2.4) * env(2.4, 0.001, 0.45)) + 1.1 * body([118, 236, 397, 662, 1190, 1980], 2.4, 0.42, 0.003) + 1.0 * bp(crack(2.4, 0.03), 300, 5000), 4.4, 0.75), "GLASS_BREAKS": lambda: room(1.2 * np.tanh(2 * sweep(130, 34, 2.2) * env(2.2, 0.001, 0.4)) + 1.2 * hp(crack(2.2, 0.06), 1500) + np.resize(grains(220, 1.9, lambda: body([R.uniform(2300, 7000), R.uniform(6000, 9800)], 0.2, 0.035)), int(2.2 * SR)) * np.exp(-T(2.2) / 0.7), 3.6, 0.55),
  "WALL_BREAKS": lambda: room(1.6 * np.tanh(3 * lp(N(2.8), 130) * 5) * env(2.8, 0.002, 0.5) + 1.2 * np.tanh(2 * sweep(110, 30, 2.8) * env(2.8, 0.001, 0.6)) + 0.9 * bp(N(2.8), 400, 4200) * env(2.8, 0.002, 0.16) + 0.5 * np.resize(grains(120, 2.2, lambda: body([R.uniform(300, 1500), R.uniform(1500, 3800)], 0.12, 0.02)), int(2.8 * SR)) * np.exp(-T(2.8) / 0.9), 4.2, 0.6), "TRUTH_LANDS": lambda: room(1.8 * np.tanh(2.6 * sweep(120, 30, 2.8) * env(2.8, 0.001, 0.7)) + 0.5 * body([196, 294, 466, 587], 2.8, 0.7) + 0.6 * bp(crack(2.8, 0.05), 250, 3600), 4.6, 0.8),
 })
+FX.update({  # the opening: hook_<move> starts on frame 0; gilt_strike and gilt_stamp are the signature of the channel and never change
+ "hook_glitch": lambda: many([(np.concatenate([bp(np.sign(np.sin(2 * np.pi * f * T(d))) * 0.6 + 0.7 * N(d), 500, 9000) * g for f, d, g in ((90, .05, 1), (1400, .03, .7), (60, .04, 0), (210, .06, 1), (3100, .025, .6), (45, .03, 0), (130, .07, 1), (2300, .04, .8), (70, .09, .5))]), 0, 1), (np.tanh(3 * sweep(120, 38, 0.6)) * env(0.6, 0.002, 0.12), 0, 0.9)]),
+ "hook_appear": lambda: many([(np.tanh(2 * lp(crack(0.3, 0.03), 1400)) + 0.7 * body([100, 200, 410, 820], 0.3, 0.05), 0.167, 0.8), (np.tanh(2 * lp(crack(0.3, 0.03), 1700)) + 0.7 * body([100, 200, 410, 820], 0.3, 0.05), 0.467, 0.9), (bp(np.sign(np.sin(2 * np.pi * 120 * T(0.13))), 300, 6000), 0, 0.5), (bp(np.sign(np.sin(2 * np.pi * 120 * T(0.09))), 300, 6000), 0.333, 0.6), (swell(300, 6500, 0.62, 0.97), 0.1, 1.1)]),
+ "hook_crash": lambda: many([(swell(250, 8500, 0.42, 0.9), 0, 1.3), (np.tanh(2 * sweep(60, 210, 0.42)) * np.linspace(0, 1, int(0.42 * SR)) ** 2, 0, 0.6), (np.tanh(3 * sweep(130, 34, 0.9)) * env(0.9, 0.002, 0.2), 0.4, 1.1)]),
+ "hook_match": lambda: many([(body([310 * p, 760 * p, 1630 * p], 0.16, 0.02) + 0.9 * bp(crack(0.16, 0.007), 500, 8000), o, g) for p, o, g in ((1, 0, .7), (1.06, .3, .8), (1.12, .6, .9), (1.19, .9, 1))] + [(swell(300, 6000, 1.15, 0.97), 0.03, 0.7)]),
+ "hook_fall": lambda: many([(sweep(2600, 700, 0.33) * np.linspace(0.1, 1, int(0.33 * SR)) ** 2 * 0.35 + bp(N(0.33), 900, 6000) * np.linspace(0, 1, int(0.33 * SR)) ** 3, 0, 0.8), (np.tanh(2.6 * sweep(150, 38, 1.1)) * env(1.1, 0.001, 0.2) + 0.9 * lp(crack(1.1, 0.02), 2600), 0.333, 1.4)]),
+ "hook_freeze": lambda: many([(swell(400, 5000, 0.78, 0.96), 0, 0.8), (bp(crack(0.05, 0.004), 1200, 9500), 0.8, 1.2), (bp(crack(0.1, 0.012), 700, 6500), 0.87, 1), (sweep(5200, 9800, 1.1) * np.sin(np.pi * T(1.1) / 1.1) * 0.06, 0.95, 1)]),
+ "hook_rewind": lambda: many([(lp(crack(0.3, 0.05), 900), o, 0.9) for o in (0, 0.33)] + [(bp(signal.sawtooth(2 * np.pi * np.cumsum(np.interp(T(0.52), [0, 0.4, 0.52], [260, 1900, 500])) / SR), 400, 7000) * (0.6 + 0.4 * signal.square(2 * np.pi * 38 * T(0.52))) * 0.6 + 0.5 * bp(N(0.52), 1500, 8000), 0.68, 1)]),
+ "gilt_strike": lambda: room(np.tanh(2.6 * sweep(110, 41, 1.6)) * env(1.6, 0.001, 0.32) + 0.55 * body([880, 1320, 2217, 3520, 5274], 1.6, 0.42) + 0.5 * bp(crack(1.6, 0.005), 1500, 9000), 2.4, 0.4),
+ "gilt_stamp": lambda: room(many([(np.concatenate([bp(np.sign(np.sin(2 * np.pi * f * T(d))) * 0.5 + 0.6 * N(d), 700, 9000) * g for f, d, g in ((160, .05, 1), (1900, .03, .7), (50, .035, 0), (240, .05, .9), (2700, .03, .6), (90, .06, .5))]), 0, 0.7), (body([1320, 1980, 2640, 5280], 1.4, 0.3), 0.3, 0.6), (body([880, 1320, 2217, 3520], 1.6, 0.42), 0.42, 0.75), (np.tanh(2.4 * sweep(96, 41, 0.9)) * env(0.9, 0.002, 0.2), 0.3, 0.9)]), 2.2, 0.35),
+})
 BPM, BEAT = 75, 0.8
 def music(c, n):
     fps, sc = c["fps"], c["score"]; s = np.arange(n) / SR; F = lambda f: f / fps; D, H, P, Z = F(c["drop"]), F(sc["hush"]), F(sc["pulse"]), F(sc["dread"]); E = D + sc["bars"] * 4 * BEAT; dry, wet = np.zeros((2, n)), np.zeros((2, n))
@@ -100,6 +111,7 @@ def music(c, n):
     y = np.zeros(len(x))
     for o in range(5): pos = (o + u * 1.6) % 5; y += np.sin(2 * np.pi * np.cumsum(70 * 2 ** pos) / SR) * np.exp(-((pos - 2.5) ** 2) / 1.6)
     add(wet, (0.5 * y + 0.8 * bp(N(d)[: len(x)], 900, 8000)) * u ** 3.2, Z, 0.42)
+    if sc.get("start"): k = int(F(sc["start"]) * SR); dry[:, :k] = 0; wet[:, :k] = 0  # the opening move is heard alone; the music starts where it lands
     for b in (dry, wet): b[:, int(H * SR):] *= 0  # NOTHING
     pre = room(wet, 2.6, 0.9)[:, :n]; e = int(0.25 * SR); k = int(H * SR); pre[:, k: k + e] *= np.linspace(1, 0, e) ** 2; pre[:, k + e:] = 0; out = dry + pre; dry, wet, drums = np.zeros((2, n)), np.zeros((2, n)), np.zeros((2, n))
     # 4. THE DROP: half-time drums, 808 that glides, brass wall, low strings running
