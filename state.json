@@ -184,6 +184,12 @@
      "due": "2026-12-25T08:00:00.000Z",
      "status": "scheduled",
      "hash": "ebd3f2d4c5"
+    },
+    "tiktok": {
+     "id": "6b2cd8fffbf01ead73fe42f0",
+     "due": "2026-12-25T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "ebd3f2d4c5"
     }
    },
    "score": 88,
