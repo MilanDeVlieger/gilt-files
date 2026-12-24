@@ -192,6 +192,43 @@
      "hash": "ebd3f2d4c5"
     }
    }
+  },
+  {
+   "id": "golden-salt-cellar-vienna",
+   "title": "The Thief Who Knew About Alarms",
+   "caption": "Vienna, May 2003. A golden salt cellar stands under glass, three guards are on duty, and there is scaffolding outside.",
+   "hashtags": [
+    "#shorts",
+    "#truecrime",
+    "#heist",
+    "#arttheft",
+    "#vienna",
+    "#museum",
+    "#saliera"
+   ],
+   "comment": "Four in the morning, the alarm rings, and it is probably nothing. Do you get up and look?",
+   "news": {
+    "topic": "Diefstal van de Saliera van Cellini uit het museum in Wenen, 2003",
+    "url": "https://www.tt.com/artikel/6559114/ein-salzfass-hielt-die-republik-in-atem"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-24T08:29:47.645Z",
+   "seconds": 76.6,
+   "video": {
+    "asset": 933298233,
+    "bytes": 88697926,
+    "url": "https://github.com/MilanDeVlieger/gilt-files/releases/download/clips-2026-12/golden-salt-cellar-vienna.mp4"
+   },
+   "use": {
+    "turns": 112.667,
+    "in": 40.667,
+    "cacheRead": 2228361.667,
+    "cacheWrite": 271709,
+    "out": 175227.333,
+    "usd": 7.114,
+    "sec": 1487.667
+   }
   }
  ],
  "runs": [],
