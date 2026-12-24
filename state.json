@@ -328,7 +328,7 @@
     "url": "https://en.wikipedia.org/wiki/East_German_balloon_escape"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-24T08:30:13.018Z",
    "seconds": 81.8,
    "video": {
@@ -365,6 +365,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T12:24:54.137Z"
+  "checked": "2026-12-24T12:24:54.137Z",
+  "notes": []
  }
 }
