@@ -360,6 +360,46 @@
      "hash": "1590759b27"
     }
    }
+  },
+  {
+   "id": "buried-gold-salt-cellar",
+   "title": "The Thief Who Knew About Alarms",
+   "caption": "Vienna, May 2003. An alarm specialist climbs the scaffolding of a museum and reaches for its golden salt cellar.",
+   "hashtags": [
+    "#shorts",
+    "#truecrime",
+    "#heist",
+    "#arttheft",
+    "#vienna",
+    "#cellini",
+    "#history"
+   ],
+   "comment": "An alarm goes off in the middle of the night. Would you walk up and look, or assume it is a false one?",
+   "news": {
+    "topic": "De diefstal van Cellini's gouden zoutvat, de Saliera, in Wenen, 2003",
+    "url": "https://www.tt.com/artikel/6559114/ein-salzfass-hielt-die-republik-in-atem"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-24T12:30:56.647Z",
+   "seconds": 81.7,
+   "score": 77,
+   "video": {
+    "asset": 934402159,
+    "bytes": 88896001,
+    "url": "https://github.com/MilanDeVlieger/gilt-files/releases/download/clips-2026-12/buried-gold-salt-cellar.mp4"
+   },
+   "use": {
+    "turns": 152,
+    "in": 62,
+    "cacheRead": 3324694,
+    "cacheWrite": 374729,
+    "out": 211091,
+    "usd": 9.714,
+    "sec": 1819
+   },
+   "move": "fall",
+   "pin": "2026-12-24T18:00:00.000Z"
   }
  ],
  "runs": [],
