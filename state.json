@@ -135,6 +135,42 @@
     "sec": 1324
    },
    "posts": {}
+  },
+  {
+   "id": "the-empty-wall-queue",
+   "title": "They Queued to See an Empty Wall",
+   "caption": "Paris, 1911. A small painting leaves the Louvre on a day the museum is closed, and a locked door is opened for the thief.",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truecrime",
+    "#heist",
+    "#arttheft",
+    "#louvre",
+    "#paris"
+   ],
+   "comment": "Did he do it for Italy, or for the money?",
+   "news": {
+    "topic": "Diefstal van de Mona Lisa uit het Louvre, 1911 tot 1913",
+    "url": "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-24T08:25:01.716Z",
+   "seconds": 75.2,
+   "video": {
+    "asset": 933276968,
+    "bytes": 87275519
+   },
+   "use": {
+    "turns": 143,
+    "in": 68,
+    "cacheRead": 3352584,
+    "cacheWrite": 321163,
+    "out": 178084,
+    "usd": 8.574,
+    "sec": 1698
+   }
   }
  ],
  "runs": [],
