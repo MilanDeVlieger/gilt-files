@@ -367,7 +367,7 @@
     "url": "https://www.tt.com/artikel/6559114/ein-salzfass-hielt-die-republik-in-atem"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "posted",
    "made": "2026-12-24T12:30:56.647Z",
    "seconds": 81.7,
    "score": 77,
@@ -391,14 +391,23 @@
     "instagram": {
      "id": "6b2d1099f4651c6202f8db75",
      "due": "2026-12-24T18:00:00.000Z",
-     "status": "scheduled",
-     "hash": "7ef46d6c08"
+     "status": "sent",
+     "hash": "7ef46d6c08",
+     "url": "https://www.instagram.com/reel/DhVzKyABd06/"
     },
     "tiktok": {
      "id": "6b2d109a19ced2050ab4627c",
      "due": "2026-12-24T18:00:00.000Z",
-     "status": "scheduled",
-     "hash": "7ef46d6c08"
+     "status": "sent",
+     "hash": "7ef46d6c08",
+     "url": "https://tiktok.com/@gilt_files/video/7722932281282710823"
+    },
+    "youtube": {
+     "id": "6b2d5e933f1cb1966b5aa60e",
+     "due": "2026-12-24T18:00:29.000Z",
+     "status": "sent",
+     "hash": "7ef46d6c08",
+     "url": "https://www.youtube.com/shorts/yOUaCwPhsR8"
     }
    }
   }
@@ -406,7 +415,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-24T15:46:40.368Z",
-  "notes": []
+  "checked": "2026-12-24T18:08:21.223Z"
  }
 }
