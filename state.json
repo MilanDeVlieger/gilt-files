@@ -95,6 +95,42 @@
      "hash": "5ab4493c96"
     }
    }
+  },
+  {
+   "id": "wooden-key-pretoria-prison",
+   "title": "The Prison Key Made of Wood",
+   "caption": "Pretoria, South Africa, 1979. Three political prisoners, ten locked doors, and a key made in the prison workshop.",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#prisonescape",
+    "#truestory",
+    "#southafrica",
+    "#pretoria",
+    "#1979"
+   ],
+   "comment": "Nine doors opened with keys, one broken open: would you have forced the last door, or gone back to your cell?",
+   "news": {
+    "topic": "Ontsnapping uit de gevangenis van Pretoria met houten sleutels, 1979",
+    "url": "https://hackaday.com/2017/11/10/hacking-when-it-counts-prison-locksmithing"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-24T05:49:35.598Z",
+   "seconds": 74.6,
+   "video": {
+    "asset": 932629443,
+    "bytes": 86648861
+   },
+   "use": {
+    "turns": 139,
+    "in": 70,
+    "cacheRead": 2768206,
+    "cacheWrite": 287098,
+    "out": 142840,
+    "usd": 7.225,
+    "sec": 1324
+   }
   }
  ],
  "runs": [],
