@@ -124,6 +124,14 @@
     "out": 142840,
     "usd": 7.225,
     "sec": 1324
+   },
+   "posts": {
+    "youtube": {
+     "id": "6b2cb290a67e7d5caa728b69",
+     "due": "2026-12-25T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "ea1587a869"
+    }
    }
   }
  ],
