@@ -2,8 +2,8 @@
  "posts": {
   "man-shipped-in-a-box": {
    "youtube": {
-    "views": 0,
-    "likes": 0,
+    "views": 18,
+    "likes": 1,
     "comments": 0
    },
    "tiktok": {
@@ -38,7 +38,7 @@
   },
   "haren-visitor-clothes-swap": {
    "youtube": {
-    "views": 0,
+    "views": 2,
     "likes": 0,
     "comments": 0
    },
@@ -100,8 +100,8 @@
   {
    "d": "2026-12-25",
    "youtube": {
-    "views": 0,
-    "likes": 0,
+    "views": 20,
+    "likes": 1,
     "comments": 0
    },
    "instagram": {
@@ -116,5 +116,5 @@
    }
   }
  ],
- "updated": "2026-12-24T23:07:53.977Z"
+ "updated": "2026-12-25T08:00:27.722Z"
 }
