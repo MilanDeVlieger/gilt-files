@@ -58,6 +58,11 @@
     "views": 0,
     "likes": 0,
     "comments": 0
+   },
+   "youtube": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0
    }
   },
   "buried-gold-salt-cellar": {
@@ -128,5 +133,5 @@
    }
   }
  ],
- "updated": "2026-12-25T09:02:39.687Z"
+ "updated": "2026-12-25T13:09:02.565Z"
 }
