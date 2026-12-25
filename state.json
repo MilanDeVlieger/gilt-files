@@ -522,6 +522,12 @@
      "due": "2026-12-26T08:00:00.000Z",
      "status": "scheduled",
      "hash": "63041b35c3"
+    },
+    "instagram": {
+     "id": "6b2e74586a8dfd2bf7ca7898",
+     "due": "2026-12-26T08:00:00.000Z",
+     "status": "scheduled",
+     "hash": "63041b35c3"
     }
    },
    "pin": "2026-12-26T08:00:00.000Z"
