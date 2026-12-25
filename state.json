@@ -156,7 +156,7 @@
     "url": "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "posted",
    "made": "2026-12-24T08:25:01.716Z",
    "seconds": 75.2,
    "video": {
@@ -176,20 +176,23 @@
     "youtube": {
      "id": "6b2cd8fbcf4001168b6519f0",
      "due": "2026-12-25T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "ebd3f2d4c5"
+     "status": "sent",
+     "hash": "ebd3f2d4c5",
+     "url": "https://www.youtube.com/shorts/TvuDM-HGJu0"
     },
     "instagram": {
      "id": "6b2cd8fd19ced2050aa18dd1",
      "due": "2026-12-25T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "ebd3f2d4c5"
+     "status": "sent",
+     "hash": "ebd3f2d4c5",
+     "url": "https://www.instagram.com/reel/DhXTX4FBt5t/"
     },
     "tiktok": {
      "id": "6b2cd8fffbf01ead73fe42f0",
      "due": "2026-12-25T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "ebd3f2d4c5"
+     "status": "sent",
+     "hash": "ebd3f2d4c5",
+     "url": "https://tiktok.com/@gilt_files/video/7723148830086106401"
     }
    },
    "score": 88,
@@ -474,7 +477,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-25T08:00:27.722Z",
-  "notes": []
+  "checked": "2026-12-25T08:44:35.787Z"
  }
 }
