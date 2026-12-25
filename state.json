@@ -337,7 +337,14 @@
     "sec": 1688
    },
    "move": "freeze",
-   "posts": {},
+   "posts": {
+    "instagram": {
+     "id": "6b2e311b2b0a871074bf23b4",
+     "due": "2026-12-25T18:00:00.000Z",
+     "status": "scheduled",
+     "hash": "27f968f5b1"
+    }
+   },
    "moved": true,
    "pin": "2026-12-25T18:00:00.000Z"
   },
