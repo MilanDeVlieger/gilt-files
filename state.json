@@ -318,7 +318,7 @@
     "url": "https://berlinexperiences.com/berlin-wall-eight-strangest-escapes/"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "posted",
    "made": "2026-12-25T08:00:03.459Z",
    "seconds": 80.2,
    "score": 78,
@@ -341,14 +341,23 @@
     "instagram": {
      "id": "6b2e311b2b0a871074bf23b4",
      "due": "2026-12-25T18:00:00.000Z",
-     "status": "scheduled",
-     "hash": "27f968f5b1"
+     "status": "sent",
+     "hash": "27f968f5b1",
+     "url": "https://www.instagram.com/reel/DhYYBEDhGzX/"
     },
     "tiktok": {
      "id": "6b2e311db153ef714d185453",
      "due": "2026-12-25T18:00:00.000Z",
-     "status": "scheduled",
-     "hash": "27f968f5b1"
+     "status": "sent",
+     "hash": "27f968f5b1",
+     "url": "https://tiktok.com/@gilt_files/video/7723303508039961889"
+    },
+    "youtube": {
+     "id": "6b2eaff7be5516b919309402",
+     "due": "2026-12-25T18:00:25.000Z",
+     "status": "sent",
+     "hash": "27f968f5b1",
+     "url": "https://www.youtube.com/shorts/5psSDiYKyy4"
     }
    },
    "moved": true,
@@ -542,7 +551,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-25T15:51:01.838Z",
-  "notes": []
+  "checked": "2026-12-25T18:09:52.234Z"
  }
 }
