@@ -430,7 +430,7 @@
     "url": "https://berlinexperiences.com/berlin-wall-eight-strangest-escapes/"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-25T08:00:03.459Z",
    "seconds": 80.2,
    "score": 78,
@@ -474,6 +474,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-25T08:00:27.722Z"
+  "checked": "2026-12-25T08:00:27.722Z",
+  "notes": []
  }
 }
