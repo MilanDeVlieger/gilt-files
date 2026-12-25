@@ -497,7 +497,7 @@
     "url": "https://en.wikipedia.org/wiki/Baker_Street_robbery"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-25T13:08:44.676Z",
    "seconds": 82.1,
    "score": 78,
@@ -541,6 +541,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-25T13:09:02.565Z"
+  "checked": "2026-12-25T13:09:02.565Z",
+  "notes": []
  }
 }
