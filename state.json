@@ -517,12 +517,6 @@
    },
    "move": "crash",
    "posts": {
-    "instagram": {
-     "id": "6b2e6af61190b2fe8497595a",
-     "due": "2026-12-26T18:00:00.000Z",
-     "status": "scheduled",
-     "hash": "63041b35c3"
-    },
     "tiktok": {
      "id": "6b2e6af873b72b98a4ade2c6",
      "due": "2026-12-26T18:00:00.000Z",
