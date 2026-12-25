@@ -448,7 +448,15 @@
     "usd": 10.694,
     "sec": 1688
    },
-   "move": "freeze"
+   "move": "freeze",
+   "posts": {
+    "youtube": {
+     "id": "6b2e22ab20526577bb4110f1",
+     "due": "2026-12-26T11:30:00.000Z",
+     "status": "scheduled",
+     "hash": "27f968f5b1"
+    }
+   }
   }
  ],
  "runs": [],
