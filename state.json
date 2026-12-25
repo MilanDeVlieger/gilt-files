@@ -468,6 +468,45 @@
      "url": "https://www.youtube.com/shorts/yOUaCwPhsR8"
     }
    }
+  },
+  {
+   "id": "bank-robbery-on-the-radio",
+   "title": "The Bank Robbery Live on the Radio",
+   "caption": "London, September 1971. A radio amateur picks up the voices of a gang inside a bank vault, and the police have to find out which bank it is.",
+   "hashtags": [
+    "#shorts",
+    "#truecrime",
+    "#heist",
+    "#london",
+    "#bakerstreet",
+    "#history",
+    "#1970s"
+   ],
+   "comment": "The door was locked and untouched. Would you have moved on to the next bank?",
+   "news": {
+    "topic": "De bankroof in Baker Street, Londen 1971, live te horen op de radio",
+    "url": "https://en.wikipedia.org/wiki/Baker_Street_robbery"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-25T13:08:44.676Z",
+   "seconds": 82.1,
+   "score": 78,
+   "video": {
+    "asset": 940686231,
+    "bytes": 88724766,
+    "url": "https://github.com/MilanDeVlieger/gilt-files/releases/download/clips-2026-12/bank-robbery-on-the-radio.mp4"
+   },
+   "use": {
+    "turns": 117,
+    "in": 62,
+    "cacheRead": 3419300,
+    "cacheWrite": 348623,
+    "out": 193964,
+    "usd": 11.84,
+    "sec": 1835
+   },
+   "move": "crash"
   }
  ],
  "runs": [],
