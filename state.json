@@ -410,6 +410,45 @@
      "url": "https://www.youtube.com/shorts/yOUaCwPhsR8"
     }
    }
+  },
+  {
+   "id": "hammer-over-the-wall",
+   "title": "The Hammer That Flew Over the Berlin Wall",
+   "caption": "East Berlin, July 1965. An engineer hides his family in a ministry beside the Wall and climbs to the roof with a hammer and a rope.",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#berlinwall",
+    "#coldwar",
+    "#escape",
+    "#truestory",
+    "#berlin"
+   ],
+   "comment": "Would you have gone first, or last?",
+   "news": {
+    "topic": "Familie Holzapfel vlucht per kabelbaan over de Berlijnse Muur, 1965",
+    "url": "https://berlinexperiences.com/berlin-wall-eight-strangest-escapes/"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-25T08:00:03.459Z",
+   "seconds": 80.2,
+   "score": 78,
+   "video": {
+    "asset": 939359511,
+    "bytes": 88896698,
+    "url": "https://github.com/MilanDeVlieger/gilt-files/releases/download/clips-2026-12/hammer-over-the-wall.mp4"
+   },
+   "use": {
+    "turns": 158,
+    "in": 64,
+    "cacheRead": 3674582,
+    "cacheWrite": 352465,
+    "out": 166906,
+    "usd": 10.694,
+    "sec": 1688
+   },
+   "move": "freeze"
   }
  ],
  "runs": [],
