@@ -546,6 +546,45 @@
     }
    },
    "pin": "2026-12-26T08:00:00.000Z"
+  },
+  {
+   "id": "man-who-mailed-himself",
+   "title": "The Man Who Mailed Himself Out of Slavery",
+   "caption": "In March 1849 Henry Brown had himself nailed into a wooden box in Richmond and shipped to Philadelphia. The label said this side up, with care.",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truestory",
+    "#escape",
+    "#henryboxbrown",
+    "#blackhistory",
+    "#1849"
+   ],
+   "comment": "More than a day in a box three feet long, without a sound: what would have made you give up first?",
+   "news": {
+    "topic": "Henry Box Brown laat zich in een kist naar de vrijheid sturen, 1849",
+    "url": "https://www.gutenberg.org/ebooks/64992"
+   },
+   "source": "night",
+   "status": "queued",
+   "made": "2026-12-26T08:56:21.283Z",
+   "seconds": 82.9,
+   "score": 84,
+   "video": {
+    "asset": 945441193,
+    "bytes": 88954679,
+    "url": "https://github.com/MilanDeVlieger/gilt-files/releases/download/clips-2026-12/man-who-mailed-himself.mp4"
+   },
+   "use": {
+    "turns": 178,
+    "in": 78,
+    "cacheRead": 3655624,
+    "cacheWrite": 385054,
+    "out": 168012,
+    "usd": 9.296,
+    "sec": 1705
+   },
+   "move": "glitch"
   }
  ],
  "runs": [],
