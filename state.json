@@ -594,6 +594,12 @@
      "due": "2026-12-27T11:30:00.000Z",
      "status": "scheduled",
      "hash": "58ebc2a694"
+    },
+    "instagram": {
+     "id": "6b2f814a2b0a8710742d79cb",
+     "due": "2026-12-27T11:30:00.000Z",
+     "status": "scheduled",
+     "hash": "58ebc2a694"
     }
    }
   }
