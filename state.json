@@ -506,7 +506,7 @@
     "url": "https://en.wikipedia.org/wiki/Baker_Street_robbery"
    },
    "source": "night",
-   "status": "scheduled",
+   "status": "posted",
    "made": "2026-12-25T13:08:44.676Z",
    "seconds": 82.1,
    "score": 78,
@@ -529,20 +529,23 @@
     "youtube": {
      "id": "6b2e74573b7750b7ea9101e6",
      "due": "2026-12-26T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "63041b35c3"
+     "status": "sent",
+     "hash": "63041b35c3",
+     "url": "https://www.youtube.com/shorts/P9gQhWnun4A"
     },
     "instagram": {
      "id": "6b2e74586a8dfd2bf7ca7898",
      "due": "2026-12-26T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "63041b35c3"
+     "status": "sent",
+     "hash": "63041b35c3",
+     "url": "https://www.instagram.com/reel/DhZ4EFJhxoT/"
     },
     "tiktok": {
      "id": "6b2e745a2b0a871074d44eea",
      "due": "2026-12-26T08:00:00.000Z",
-     "status": "scheduled",
-     "hash": "63041b35c3"
+     "status": "sent",
+     "hash": "63041b35c3",
+     "url": "https://tiktok.com/@gilt_files/video/7723519728374844705"
     }
    },
    "pin": "2026-12-26T08:00:00.000Z"
@@ -590,7 +593,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-25T23:06:00.388Z",
-  "notes": []
+  "checked": "2026-12-26T08:56:33.361Z"
  }
 }
