@@ -569,7 +569,7 @@
     "url": "https://www.gutenberg.org/ebooks/64992"
    },
    "source": "night",
-   "status": "queued",
+   "status": "scheduled",
    "made": "2026-12-26T08:56:21.283Z",
    "seconds": 82.9,
    "score": 84,
@@ -613,6 +613,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-26T08:56:33.361Z"
+  "checked": "2026-12-26T08:56:33.361Z",
+  "notes": []
  }
 }
