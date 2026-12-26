@@ -10,8 +10,8 @@
   ],
   "tz": "Europe/Brussels",
   "perNight": 3,
-  "paused": false,
-  "generate": true,
+  "paused": true,
+  "generate": false,
   "wish": "",
   "platforms": {
    "youtube": true,
