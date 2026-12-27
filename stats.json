@@ -2,7 +2,7 @@
  "posts": {
   "man-shipped-in-a-box": {
    "youtube": {
-    "views": 28,
+    "views": 30,
     "likes": 2,
     "comments": 0
    },
@@ -19,7 +19,7 @@
   },
   "the-empty-wall-queue": {
    "youtube": {
-    "views": 281,
+    "views": 285,
     "likes": 4,
     "comments": 0
    },
@@ -104,14 +104,14 @@
     "comments": 0
    },
    "instagram": {
-    "views": 425,
+    "views": 433,
     "likes": 1,
     "comments": 0
    }
   },
   "bank-robbery-on-the-radio": {
    "youtube": {
-    "views": 0,
+    "views": 22,
     "likes": 0,
     "comments": 0
    },
@@ -121,7 +121,7 @@
     "comments": 0
    },
    "instagram": {
-    "views": 44,
+    "views": 66,
     "likes": 0,
     "comments": 0
    }
@@ -193,7 +193,25 @@
     "likes": 24,
     "comments": 0
    }
+  },
+  {
+   "d": "2026-12-27",
+   "youtube": {
+    "views": 340,
+    "likes": 6,
+    "comments": 0
+   },
+   "instagram": {
+    "views": 1580,
+    "likes": 10,
+    "comments": 0
+   },
+   "tiktok": {
+    "views": 893,
+    "likes": 24,
+    "comments": 0
+   }
   }
  ],
- "updated": "2026-12-26T22:11:29.030Z"
+ "updated": "2026-12-27T15:28:31.053Z"
 }
