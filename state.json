@@ -89,7 +89,7 @@
      "due": "2026-12-24T08:00:00.000Z",
      "status": "sent",
      "hash": "5ab4493c96",
-     "url": "https://tiktok.com/@gilt_files/video/7722777376240815393"
+     "url": "https://www.tiktok.com/@gilt_files/video/7722777376240815393?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
     },
     "youtube": {
      "id": "6b2c6dc219ced2050a81cab6",
@@ -192,7 +192,7 @@
      "due": "2026-12-25T08:00:00.000Z",
      "status": "sent",
      "hash": "ebd3f2d4c5",
-     "url": "https://tiktok.com/@gilt_files/video/7723148830086106401"
+     "url": "https://www.tiktok.com/@gilt_files/video/7723148830086106401?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
     }
    },
    "score": 88,
@@ -248,7 +248,7 @@
      "due": "2026-12-24T11:34:00.000Z",
      "status": "sent",
      "hash": "7031b35a1a",
-     "url": "https://tiktok.com/@gilt_files/video/7722832471141780769"
+     "url": "https://www.tiktok.com/@gilt_files/video/7722832471141780769?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
     },
     "youtube": {
      "id": "6b2d02a79902f365206da6df",
@@ -350,7 +350,7 @@
      "due": "2026-12-25T18:00:00.000Z",
      "status": "sent",
      "hash": "27f968f5b1",
-     "url": "https://tiktok.com/@gilt_files/video/7723303508039961889"
+     "url": "https://www.tiktok.com/@gilt_files/video/7723303508039961889?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
     },
     "youtube": {
      "id": "6b2eaff7be5516b919309402",
@@ -413,7 +413,7 @@
      "due": "2026-12-25T11:30:00.000Z",
      "status": "sent",
      "hash": "1590759b27",
-     "url": "https://tiktok.com/@gilt_files/video/7723202692323020071"
+     "url": "https://www.tiktok.com/@gilt_files/video/7723202692323020071?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
     },
     "youtube": {
      "id": "6b2e5412d4a838b2b2255955",
@@ -476,7 +476,7 @@
      "due": "2026-12-24T18:00:00.000Z",
      "status": "sent",
      "hash": "7ef46d6c08",
-     "url": "https://tiktok.com/@gilt_files/video/7722932281282710823"
+     "url": "https://www.tiktok.com/@gilt_files/video/7722932281282710823?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
     },
     "youtube": {
      "id": "6b2d5e933f1cb1966b5aa60e",
@@ -545,7 +545,7 @@
      "due": "2026-12-26T08:00:00.000Z",
      "status": "sent",
      "hash": "63041b35c3",
-     "url": "https://tiktok.com/@gilt_files/video/7723519728374844705"
+     "url": "https://www.tiktok.com/@gilt_files/video/7723519728374844705?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
     }
    },
    "pin": "2026-12-26T08:00:00.000Z"
@@ -595,7 +595,6 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-27T22:32:04.102Z",
-  "notes": []
+  "checked": "2026-12-28T19:15:05.069Z"
  }
 }
