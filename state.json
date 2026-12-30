@@ -595,6 +595,7 @@
  "runs": [],
  "connection": {
   "buffer": true,
-  "checked": "2026-12-30T23:50:38.169Z"
+  "checked": "2026-12-30T23:50:38.169Z",
+  "notes": []
  }
 }
